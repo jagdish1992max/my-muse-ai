@@ -38,6 +38,7 @@ jobs:
 
       - name: Apply custom App Icon and Splash Screen
         run: |
+          pip install -q pillow
           python3 - << 'PY'
           import os
           from PIL import Image
