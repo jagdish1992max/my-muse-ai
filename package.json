@@ -1,0 +1,15 @@
+{
+  "name": "muse-ai-agent",
+  "version": "1.0.0",
+  "description": "Free Muse-style Personal AI Agent Android APK (built with Capacitor + GitHub Actions)",
+  "scripts": {
+    "build": "echo 'Static web app ready in www/'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

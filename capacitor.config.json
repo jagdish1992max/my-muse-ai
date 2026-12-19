@@ -1,0 +1,8 @@
+{
+  "appId": "com.aicreatorlab.museagent",
+  "appName": "My Muse AI",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
