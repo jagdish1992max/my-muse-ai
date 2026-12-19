@@ -3,28 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>My Muse AI</title>
+  <title>Muse AI</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --surface: #141821;
-      --surface-2: #1c2230;
-      --border: #262e40;
-      --text: #f3f5fa;
-      --muted: #98a2b8;
-      --accent: #6c8cff;
-      --accent-2: #8b5cf6;
+      --bg: #07090f;
+      --surface: #111521;
+      --surface-2: #171d2e;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f5f7fc;
+      --muted: #939db4;
+      --accent: #6366f1;
+      --accent-2: #a855f7;
+      --accent-3: #22d3ee;
       --green: #22c55e;
       --red: #ef4444;
       --amber: #f59e0b;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       height: 100%;
@@ -41,7 +37,40 @@
       height: 100dvh;
       max-width: 600px;
       margin: 0 auto;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 20% -10%, rgba(99,102,241,0.18), transparent 45%),
+        radial-gradient(circle at 90% 5%, rgba(168,85,247,0.14), transparent 40%),
+        var(--bg);
+      position: relative;
+    }
+
+    /* Living Orb Animation */
+    .orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+      box-shadow: 0 0 18px rgba(99,102,241,0.55);
+      animation: spin 6s linear infinite, breathe 3.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .orb-lg {
+      width: 112px;
+      height: 112px;
+      box-shadow: 0 0 48px rgba(99,102,241,0.5), 0 0 90px rgba(168,85,247,0.28);
+    }
+
+    .orb-xl {
+      width: 170px;
+      height: 170px;
+      box-shadow: 0 0 70px rgba(34,211,238,0.45), 0 0 120px rgba(168,85,247,0.4);
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes breathe {
+      0%, 100% { filter: brightness(1) saturate(1.1); }
+      50% { filter: brightness(1.22) saturate(1.3); }
     }
 
     /* Header */
@@ -49,110 +78,124 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 13, 18, 0.94);
+      backdrop-filter: blur(14px);
+      background: rgba(7,9,15,0.72);
     }
 
-    .brand {
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .sub-status { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .dot.warn { background: var(--amber); }
+
+    .header-btns { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 35px; height: 35px; border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text); font-size: 15px;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .icon-btn.active { border-color: var(--accent-3); background: rgba(34,211,238,0.16); }
+
+    /* Views */
+    .views { flex: 1; overflow: hidden; position: relative; }
+    .view { display: none; height: 100%; flex-direction: column; overflow-y: auto; }
+    .view.active { display: flex; }
+
+    /* HOME VIEW (Muse-style proactive dashboard) */
+    .home-wrap {
+      padding: 18px 16px 24px;
       display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 20px 14px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+      border: 1px solid var(--border);
+    }
+
+    .hero h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .hero p { font-size: 13px; color: var(--muted); max-width: 300px; line-height: 1.45; }
+
+    .hero-cta {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 16px;
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(108, 140, 255, 0.35);
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
     }
 
-    .brand-info h1 {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
+    .stat-label { font-size: 11.5px; color: var(--muted); }
+    .stat-val { font-size: 20px; font-weight: 700; margin-top: 4px; }
 
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
+    .sec-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-    }
-
-    .dot.warn { background: var(--amber); }
-
-    .header-actions {
+    .prompt-grid {
       display: flex;
-      gap: 8px;
+      flex-direction: column;
+      gap: 9px;
     }
 
-    .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+    .prompt-card {
       background: var(--surface);
-      color: var(--text);
-      font-size: 15px;
-      display: grid;
-      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
     }
 
-    .icon-btn.active {
-      border-color: var(--accent);
-      background: rgba(108, 140, 255, 0.18);
-    }
+    .prompt-card-title { font-size: 13.5px; font-weight: 600; }
+    .prompt-card-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
-    /* Views */
-    .views {
-      flex: 1;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .view {
-      display: none;
-      height: 100%;
-      flex-direction: column;
-      overflow-y: auto;
-    }
-
-    .view.active {
-      display: flex;
-    }
-
-    /* Chat View */
+    /* CHAT VIEW */
     .messages {
       flex: 1;
       overflow-y: auto;
       padding: 14px 14px 10px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .msg {
       max-width: 88%;
       padding: 11px 14px;
-      border-radius: 16px;
+      border-radius: 17px;
       font-size: 14px;
-      line-height: 1.48;
+      line-height: 1.5;
       white-space: pre-wrap;
       word-wrap: break-word;
     }
@@ -171,98 +214,62 @@
       border-bottom-left-radius: 5px;
     }
 
-    /* Approval Action Card */
     .action-card {
       align-self: flex-start;
-      width: 92%;
+      width: 94%;
       background: var(--surface-2);
-      border: 1px solid #35415e;
-      border-radius: 14px;
-      padding: 12px;
+      border: 1px solid rgba(99,102,241,0.38);
+      border-radius: 16px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
     .action-badge {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
+      color: var(--accent-3);
     }
 
-    .action-title {
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .action-detail {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .action-btns {
-      display: flex;
-      gap: 8px;
-      margin-top: 2px;
-    }
+    .action-title { font-size: 14px; font-weight: 700; }
+    .action-detail { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+    .action-btns { display: flex; gap: 8px; margin-top: 2px; }
 
     .btn {
       flex: 1;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-approve {
-      background: var(--green);
-      color: #06210f;
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+    .btn-soft { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-approve { background: var(--green); color: #05210e; }
+    .btn-reject { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
 
-    .btn-reject {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
-    .action-status {
-      font-size: 12px;
-      font-weight: 600;
-    }
-
+    .action-status { font-size: 12px; font-weight: 700; }
     .action-status.approved { color: var(--green); }
     .action-status.rejected { color: var(--red); }
 
-    /* Quick Chips */
     .chips {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
       padding: 4px 14px 8px;
       scrollbar-width: none;
     }
-
     .chips::-webkit-scrollbar { display: none; }
 
     .chip {
       flex-shrink: 0;
-      padding: 7px 11px;
+      padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -271,14 +278,19 @@
       cursor: pointer;
     }
 
-    /* Composer */
+    .chip.on {
+      border-color: var(--accent-3);
+      color: var(--accent-3);
+      background: rgba(34,211,238,0.12);
+    }
+
     .composer {
       display: flex;
       align-items: flex-end;
       gap: 8px;
-      padding: 10px 12px 12px;
+      padding: 9px 12px 11px;
       border-top: 1px solid var(--border);
-      background: var(--bg);
+      background: rgba(7,9,15,0.95);
     }
 
     .composer textarea {
@@ -287,7 +299,7 @@
       max-height: 110px;
       min-height: 42px;
       padding: 10px 13px;
-      border-radius: 14px;
+      border-radius: 15px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -296,216 +308,154 @@
       outline: none;
     }
 
-    .composer textarea:focus {
-      border-color: var(--accent);
-    }
+    .composer textarea:focus { border-color: var(--accent); }
 
-    .send-btn, .mic-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      border: none;
-      display: grid;
-      place-items: center;
-      font-size: 17px;
-      cursor: pointer;
-      flex-shrink: 0;
+    .round-btn {
+      width: 42px; height: 42px; border-radius: 14px; border: none;
+      display: grid; place-items: center; font-size: 17px; cursor: pointer; flex-shrink: 0;
     }
+    .mic-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .send-btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
 
-    .mic-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .mic-btn.listening {
-      background: rgba(239, 68, 68, 0.25);
-      border-color: var(--red);
-      color: #fecaca;
-    }
-
-    .send-btn {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-    }
-
-    /* Hub View */
-    .hub-inner, .settings-inner {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .subtabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
+    /* TOOLS / HUB VIEW */
+    .pad { padding: 14px; display: flex; flex-direction: column; gap: 13px; }
+    .subtabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
     .subtabs::-webkit-scrollbar { display: none; }
 
     .subtab {
       flex-shrink: 0;
       padding: 7px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
-
     .subtab.active {
-      background: rgba(108, 140, 255, 0.2);
+      background: rgba(99,102,241,0.22);
       border-color: var(--accent);
       color: var(--text);
     }
 
-    .stat-card {
-      background: linear-gradient(135deg, rgba(108, 140, 255, 0.16), rgba(139, 92, 246, 0.16));
-      border: 1px solid #35415e;
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .stat-val {
-      font-size: 24px;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
+    .list { display: flex; flex-direction: column; gap: 9px; }
     .item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
+      border-radius: 14px;
+      padding: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-
-    .item-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item-title {
-      font-size: 13.5px;
-      font-weight: 600;
-    }
-
-    .item-title.done {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .item-meta {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
+    .item-main { flex: 1; min-width: 0; }
+    .item-title { font-size: 13.5px; font-weight: 600; }
+    .item-title.done { text-decoration: line-through; color: var(--muted); }
+    .item-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
     .mini-btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      border-radius: 8px;
-      padding: 5px 8px;
+      border-radius: 9px;
+      padding: 6px 9px;
       font-size: 12px;
       cursor: pointer;
     }
+    .empty { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 
-    .empty {
-      text-align: center;
-      padding: 32px 16px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* Settings */
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13.5px;
-      outline: none;
-    }
-
+    /* SETTINGS / CONNECTORS */
     .card-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-
-    .hint {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.45;
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
     }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+    .toggle-info { font-size: 13px; font-weight: 600; }
+    .toggle-sub { font-size: 11px; color: var(--muted); }
+    .switch {
+      width: 42px; height: 24px; border-radius: 999px;
+      background: #2b3245; position: relative; cursor: pointer; flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .switch.on { background: var(--accent); }
+    .switch::after {
+      content: ""; width: 18px; height: 18px; border-radius: 50%;
+      background: #fff; position: absolute; top: 3px; left: 3px; transition: transform 0.2s;
+    }
+    .switch.on::after { transform: translateX(18px); }
+    .hint { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
 
-    /* Bottom Nav */
+    /* Bottom Navigation */
     .nav {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 7px 6px 9px;
+      background: rgba(17,21,33,0.96);
+      padding: 7px 4px 9px;
     }
-
     .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 3px 0;
+    }
+    .nav-btn.active { color: var(--text); }
+    .nav-btn.active .nav-icon { transform: scale(1.1); }
+    .nav-icon { font-size: 18px; transition: transform 0.15s; }
+
+    /* Voice Mode Overlay */
+    .voice-overlay, .miniapp-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7,9,15,0.96);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .voice-overlay.open, .miniapp-overlay.open { display: flex; }
+
+    .voice-body {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 0;
+      justify-content: center;
+      gap: 24px;
+      padding: 24px;
+      text-align: center;
     }
+    .voice-state { font-size: 18px; font-weight: 700; }
+    .voice-sub { font-size: 13.5px; color: var(--muted); max-width: 300px; line-height: 1.45; }
 
-    .nav-btn.active {
-      color: var(--accent);
-    }
-
-    .nav-icon {
-      font-size: 18px;
+    .miniapp-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #0d111a;
     }
   </style>
 </head>
@@ -513,70 +463,142 @@
   <div class="app">
     <header class="header">
       <div class="brand">
-        <div class="avatar" id="headerAvatar">M</div>
-        <div class="brand-info">
-          <h1 id="headerName">My Muse</h1>
-          <div class="status">
+        <div class="orb"></div>
+        <div>
+          <h1 id="headerName">Muse</h1>
+          <div class="sub-status">
             <span class="dot" id="statusDot"></span>
-            <span id="statusText">Ready • Approval-first</span>
+            <span id="statusText">Ready • Sentinel Approval ON</span>
           </div>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="ttsToggle" title="Toggle voice reply">🔇</button>
-        <button class="icon-btn" id="clearChatBtn" title="Clear chat">🗑️</button>
+      <div class="header-btns">
+        <button class="icon-btn" id="openVoiceTop" title="Live Voice Mode">🎙️</button>
+        <button class="icon-btn" id="ttsToggle" title="Voice Reply">🔇</button>
       </div>
     </header>
 
     <main class="views">
-      <!-- Chat View -->
-      <section class="view active" id="view-chat">
-        <div class="messages" id="messages"></div>
-        <div class="chips">
-          <button class="chip" data-prompt="Aaj chai aur petrol ke 250 rupaye kharch hue">+ Expense ₹250</button>
-          <button class="chip" data-prompt="Kal subah 8 baje gym ka task add karo">+ Task Reminder</button>
-          <button class="chip" data-prompt="Note save karo: Next reel idea AI tools in Hinglish">+ Save Note</button>
-          <button class="chip" data-prompt="Mera pasandida colour dark blue hai, yaad rakhna">+ Save Memory</button>
-          <button class="chip" data-prompt="Rahul ko WhatsApp draft banao: Bhai kal 5 baje milte hain">WhatsApp Draft</button>
-        </div>
-        <div class="composer">
-          <button class="mic-btn" id="micBtn" title="Voice input">🎤</button>
-          <textarea id="chatInput" rows="1" placeholder="Apne AI agent ko task do..."></textarea>
-          <button class="send-btn" id="sendBtn" title="Send">➤</button>
+      <!-- HOME -->
+      <section class="view active" id="view-home">
+        <div class="home-wrap">
+          <div class="hero">
+            <div class="orb orb-lg"></div>
+            <h2 id="heroGreeting">Hi! Kya kaam karein?</h2>
+            <p id="heroSub">Main aapke tasks, expenses, live research, goals aur custom mini-apps handle karta hoon—hamesha aapki approval ke saath.</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary" id="heroVoiceBtn">🎙️ Voice Mode</button>
+              <button class="btn btn-soft" id="heroChatBtn">💬 Open Chat</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat">
+              <div class="stat-label">Tracked Spend</div>
+              <div class="stat-val" id="statExpense">₹0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Active Tasks</div>
+              <div class="stat-val" id="statTasks">0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Saved Goals</div>
+              <div class="stat-val" id="statGoals">0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Built Mini-Apps</div>
+              <div class="stat-val" id="statApps">0</div>
+            </div>
+          </div>
+
+          <div class="sec-title">Try with Muse</div>
+          <div class="prompt-grid">
+            <div class="prompt-card" data-go-prompt="Ek interactive Daily Profit Calculator mini-app banao jisme Earning, Petrol, Khana input karke Net Profit nikle">
+              <div>
+                <div class="prompt-card-title">🛠️ Build a Mini-App for me</div>
+                <div class="prompt-card-sub">Daily profit calculator, tracker ya planner turant banwayein</div>
+              </div>
+              <span>→</span>
+            </div>
+            <div class="prompt-card" data-go-prompt="Aaj petrol ke 150 aur chai ke 30 rupaye kharch hue">
+              <div>
+                <div class="prompt-card-title">💰 Log Expense with Approval</div>
+                <div class="prompt-card-sub">Auto-calculate daily spend in ₹</div>
+              </div>
+              <span>→</span>
+            </div>
+            <div class="prompt-card" data-go-prompt="Mera goal add karo: Har mahine 10000 savings karna">
+              <div>
+                <div class="prompt-card-title">🎯 Track a Personal Goal</div>
+                <div class="prompt-card-sub">Fitness, business ya savings target</div>
+              </div>
+              <span>→</span>
+            </div>
+            <div class="prompt-card" data-go-prompt="Rahul ko WhatsApp draft banao: Bhai kal milte hain 5 baje">
+              <div>
+                <div class="prompt-card-title">📲 Draft WhatsApp / Email</div>
+                <div class="prompt-card-sub">Approve karte hi pre-filled app khulega</div>
+              </div>
+              <span>→</span>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- Hub View -->
-      <section class="view" id="view-hub">
-        <div class="hub-inner">
+      <!-- CHAT -->
+      <section class="view" id="view-chat">
+        <div class="messages" id="messages"></div>
+        <div class="chips">
+          <button class="chip" id="webSearchChip">🌐 Live Search: OFF</button>
+          <button class="chip" data-quick="Aaj 200 rupaye petrol kharch hua">+ Expense</button>
+          <button class="chip" data-quick="Kal subah 8 baje gym ka task add karo">+ Task</button>
+          <button class="chip" data-quick="Ek simple EMI Calculator mini-app banao">+ Mini-App</button>
+          <button class="chip" data-quick="Clear" id="clearChatChip">🗑️ Clear</button>
+        </div>
+        <div class="composer">
+          <button class="round-btn mic-btn" id="micBtn" title="Voice Mode">🎙️</button>
+          <textarea id="chatInput" rows="1" placeholder="Muse ko koi task ya app banane ko bolo..."></textarea>
+          <button class="round-btn send-btn" id="sendBtn" title="Send">➤</button>
+        </div>
+      </section>
+
+      <!-- TOOLS / HUB -->
+      <section class="view" id="view-tools">
+        <div class="pad">
           <div class="subtabs">
-            <button class="subtab active" data-subtab="tasks">Tasks</button>
+            <button class="subtab active" data-subtab="miniapps">Mini-Apps</button>
+            <button class="subtab" data-subtab="tasks">Tasks</button>
             <button class="subtab" data-subtab="expenses">Expenses</button>
-            <button class="subtab" data-subtab="notes">Notes</button>
+            <button class="subtab" data-subtab="goals">Goals</button>
             <button class="subtab" data-subtab="memory">Memory</button>
-            <button class="subtab" data-subtab="log">Activity Log</button>
+            <button class="subtab" data-subtab="log">Log</button>
           </div>
           <div id="hubContent"></div>
         </div>
       </section>
 
-      <!-- Settings View -->
+      <!-- CONNECT / SETTINGS -->
       <section class="view" id="view-settings">
-        <div class="settings-inner">
+        <div class="pad">
+          <div class="sec-title">App Connectors (Permissions)</div>
+          <div class="card-box" id="connectorsBox"></div>
+
+          <div class="sec-title">Agent Identity</div>
           <div class="card-box">
             <div class="field">
               <label>Agent Name</label>
-              <input id="setAgentName" placeholder="e.g. JD Muse" />
+              <input id="setAgentName" placeholder="Muse" />
             </div>
             <div class="field">
-              <label>Agent Personality / Tone</label>
-              <textarea id="setPersona" rows="2" placeholder="Warm, helpful personal AI agent who replies in Hinglish."></textarea>
+              <label>Personality / Instructions</label>
+              <textarea id="setPersona" rows="2"></textarea>
             </div>
           </div>
 
+          <div class="sec-title">AI Brain</div>
           <div class="card-box">
             <div class="field">
-              <label>AI Provider (Free API Key supported)</label>
+              <label>Provider</label>
               <select id="setProvider">
                 <option value="gemini">Google Gemini API</option>
                 <option value="openrouter">OpenRouter API</option>
@@ -584,81 +606,122 @@
             </div>
             <div class="field">
               <label>Model Name</label>
-              <input id="setModel" placeholder="gemini-2.5-flash" />
+              <input id="setModel" placeholder="gemini-3.5-flash-lite" />
             </div>
             <div class="field">
-              <label>API Key (Stored locally on your phone)</label>
-              <input id="setApiKey" type="password" placeholder="Paste your Gemini or OpenRouter key" />
-            </div>
-            <div class="hint">
-              API key sirf aapke phone ke local storage mein save hoti hai. Agar key nahi dali hai toh built-in offline demo parser phir bhi Expense, Task, Note, Memory, WhatsApp aur Email approval cards bana kar dikhayega!
+              <label>API Key (Stored locally on phone)</label>
+              <input id="setApiKey" type="password" placeholder="Paste API key" />
             </div>
             <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
           </div>
 
           <div class="card-box">
-            <button class="btn btn-danger" id="resetAllBtn">Reset All App Data</button>
+            <button class="btn btn-soft" id="exportBtn">Export Backup (JSON)</button>
+            <button class="btn btn-danger" id="resetAllBtn">Reset All Data</button>
           </div>
         </div>
       </section>
     </main>
 
     <nav class="nav">
-      <button class="nav-btn active" data-tab="chat">
-        <span class="nav-icon">💬</span>
-        <span>Agent</span>
+      <button class="nav-btn active" data-tab="home">
+        <span class="nav-icon">✨</span>
+        <span>Home</span>
       </button>
-      <button class="nav-btn" data-tab="hub">
-        <span class="nav-icon">🗂️</span>
-        <span>Hub</span>
+      <button class="nav-btn" data-tab="chat">
+        <span class="nav-icon">💬</span>
+        <span>Muse</span>
+      </button>
+      <button class="nav-btn" data-tab="tools">
+        <span class="nav-icon">🧩</span>
+        <span>Tools</span>
       </button>
       <button class="nav-btn" data-tab="settings">
-        <span class="nav-icon">⚙️</span>
-        <span>Settings</span>
+        <span class="nav-icon">🔗</span>
+        <span>Connect</span>
       </button>
     </nav>
   </div>
 
+  <!-- LIVE VOICE MODE OVERLAY -->
+  <div class="voice-overlay" id="voiceOverlay">
+    <header class="header">
+      <div class="brand"><strong>Live Voice Mode</strong></div>
+      <button class="icon-btn" id="closeVoiceBtn">✕</button>
+    </header>
+    <div class="voice-body">
+      <div class="orb orb-xl" id="voiceOrb"></div>
+      <div class="voice-state" id="voiceState">Tap Mic to Speak</div>
+      <div class="voice-sub" id="voiceSub">Bolo—main sununga, sochunga, aur jawab dunga.</div>
+      <button class="btn btn-primary" style="flex:0; padding:14px 28px;" id="voiceTalkBtn">🎙️ Speak Now</button>
+    </div>
+  </div>
+
+  <!-- MINI-APP RUNNER OVERLAY -->
+  <div class="miniapp-overlay" id="miniappOverlay">
+    <header class="header">
+      <div class="brand"><strong id="miniappTitle">Mini-App</strong></div>
+      <button class="icon-btn" id="closeMiniappBtn">✕</button>
+    </header>
+    <iframe class="miniapp-frame" id="miniappFrame" sandbox="allow-scripts allow-forms"></iframe>
+  </div>
+
   <script>
-    const STORE_KEY = "my_muse_ai_v1";
+    const STORE_KEY = "muse_ai_v2";
 
     const defaultState = {
       settings: {
-        agentName: "My Muse",
-        persona: "Warm, practical personal AI agent that speaks natural Hinglish (Roman script) and keeps replies crisp.",
+        agentName: "Muse",
+        persona: "Smart, warm personal AI agent like Meta's Muse. Speaks crisp natural Hinglish (Roman script) and proposes safe approval-first actions.",
         provider: "gemini",
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
         apiKey: "",
-        tts: false
+        tts: true,
+        webSearch: false,
+        connectors: {
+          memory: true,
+          expenses: true,
+          tasks: true,
+          goals: true,
+          whatsapp: true,
+          email: true,
+          miniapps: true
+        }
       },
       messages: [
         {
-          id: "welcome",
+          id: "w1",
           role: "agent",
-          text: "Namaste! Main aapka personal AI agent hoon. Mujhe koi bhi task do—expense note karna, reminder/task banana, memory yaad rakhna, ya WhatsApp/email draft karna. Koi bhi action save ya open karne se pehle main aapse Approve card se puchunga."
+          text: "Hi! Main aapka upgraded Muse agent hoon. Task plan karo, expense track karo, live web search chalao, ya mujhse apna custom **Mini-App / Calculator** banwao. Har action se pehle Approval card aayega."
         }
       ],
       tasks: [],
       expenses: [],
-      notes: [],
+      goals: [],
       memory: [],
+      miniapps: [],
       logs: []
     };
 
     let state = loadState();
-    let currentSubtab = "tasks";
-    let recognition = null;
-    let listening = false;
+    let currentSubtab = "miniapps";
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
         if (!raw) return structuredClone(defaultState);
-        const parsed = JSON.parse(raw);
+        const p = JSON.parse(raw);
         return {
           ...structuredClone(defaultState),
-          ...parsed,
-          settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+          ...p,
+          settings: {
+            ...defaultState.settings,
+            ...(p.settings || {}),
+            connectors: {
+              ...defaultState.settings.connectors,
+              ...(p.settings?.connectors || {})
+            }
+          }
         };
       } catch {
         return structuredClone(defaultState);
@@ -673,41 +736,87 @@
       return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     }
 
-    function esc(str) {
-      return String(str ?? "").replace(/[&<>"']/g, m => ({
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
 
-    function formatTime(ts = Date.now()) {
+    function fmtTime(ts = Date.now()) {
       return new Date(ts).toLocaleString("en-IN", {
         day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
       });
     }
 
-    function updateHeader() {
-      const name = state.settings.agentName || "My Muse";
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${tab}`));
+      if (tab === "home") renderHome();
+      if (tab === "tools") renderHub();
+      if (tab === "chat") {
+        const box = document.getElementById("messages");
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    function updateChrome() {
+      const name = state.settings.agentName || "Muse";
       document.getElementById("headerName").textContent = name;
-      document.getElementById("headerAvatar").textContent = name.trim().charAt(0).toUpperCase() || "M";
+      document.getElementById("heroGreeting").textContent = `${name} is ready for you`;
       const hasKey = Boolean(state.settings.apiKey.trim());
       document.getElementById("statusDot").className = hasKey ? "dot" : "dot warn";
       document.getElementById("statusText").textContent = hasKey
-        ? `${state.settings.provider.toUpperCase()} • Connected`
-        : "Offline Demo Mode • Add API key in Settings";
+        ? `${state.settings.model} • Connected`
+        : "Demo Mode • Add key in Connect";
       const ttsBtn = document.getElementById("ttsToggle");
       ttsBtn.textContent = state.settings.tts ? "🔊" : "🔇";
       ttsBtn.classList.toggle("active", state.settings.tts);
+
+      const wsChip = document.getElementById("webSearchChip");
+      wsChip.textContent = state.settings.webSearch ? "🌐 Live Search: ON" : "🌐 Live Search: OFF";
+      wsChip.classList.toggle("on", state.settings.webSearch);
     }
 
-    function speak(text) {
-      if (!state.settings.tts || !("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "hi-IN";
-        u.rate = 1.0;
-        window.speechSynthesis.speak(u);
-      } catch {}
+    function renderHome() {
+      const total = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      document.getElementById("statExpense").textContent = `₹${total.toLocaleString("en-IN")}`;
+      document.getElementById("statTasks").textContent = state.tasks.filter(t => !t.done).length;
+      document.getElementById("statGoals").textContent = state.goals.length;
+      document.getElementById("statApps").textContent = state.miniapps.length;
+    }
+
+    function renderConnectors() {
+      const defs = [
+        ["memory", "Long-Term Memory", "Remember your name, style & facts"],
+        ["expenses", "Expense Tracker", "Log and total daily spending"],
+        ["tasks", "Tasks & Reminders", "Manage your action list"],
+        ["goals", "Personal Goals", "Track fitness, savings & targets"],
+        ["whatsapp", "WhatsApp Drafts", "Pre-filled message cards"],
+        ["email", "Email Drafts", "Mail composer drafts"],
+        ["miniapps", "Mini-App Builder", "Build custom trackers & calculators"]
+      ];
+      document.getElementById("connectorsBox").innerHTML = defs.map(([k, label, sub]) => `
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-info">${label}</div>
+            <div class="toggle-sub">${sub}</div>
+          </div>
+          <div class="switch ${state.settings.connectors[k] ? "on" : ""}" data-conn="${k}"></div>
+        </div>
+      `).join("");
+    }
+
+    function buildPreview(a) {
+      switch (a.type) {
+        case "add_expense": return `₹${a.amount} • ${a.category || "Daily"} • ${a.note || "-"}`;
+        case "add_task": return `${a.text || a.title} • Due: ${a.due || "Today"}`;
+        case "add_goal": return `${a.goal || a.title} • Target: ${a.target || "-"}`;
+        case "save_memory": return `Remember: ${a.fact || a.content}`;
+        case "draft_whatsapp": return `Message: ${a.message}`;
+        case "draft_email": return `To: ${a.to || "Select"} | Subject: ${a.subject || "-"}`;
+        case "build_miniapp": return `Interactive app: ${a.title} (Opens in Tools → Mini-Apps)`;
+        default: return a.title || a.type;
+      }
     }
 
     function renderMessages() {
@@ -717,24 +826,16 @@
         if (m.kind === "action") {
           const card = document.createElement("div");
           card.className = "action-card";
-          const detailText = buildActionPreview(m.action);
-          let footer = "";
-          if (m.status === "pending") {
-            footer = `
-              <div class="action-btns">
-                <button class="btn btn-approve" data-act="approve" data-id="${m.id}">✓ Approve</button>
-                <button class="btn btn-reject" data-act="reject" data-id="${m.id}">✕ Reject</button>
-              </div>
-            `;
-          } else if (m.status === "approved") {
-            footer = `<div class="action-status approved">✓ Approved & Completed</div>`;
-          } else {
-            footer = `<div class="action-status rejected">✕ Rejected</div>`;
-          }
+          const footer = m.status === "pending"
+            ? `<div class="action-btns">
+                 <button class="btn btn-approve" data-act="approve" data-id="${m.id}">✓ Approve</button>
+                 <button class="btn btn-reject" data-act="reject" data-id="${m.id}">✕ Reject</button>
+               </div>`
+            : `<div class="action-status ${m.status}">${m.status === "approved" ? "✓ Approved & Saved" : "✕ Rejected"}</div>`;
           card.innerHTML = `
-            <div class="action-badge">Action Approval • ${esc(m.action.type.replace("_", " "))}</div>
-            <div class="action-title">${esc(m.action.title || "Confirm action")}</div>
-            <div class="action-detail">${esc(detailText)}</div>
+            <div class="action-badge">Sentinel Approval • ${esc(m.action.type.replace("_", " "))}</div>
+            <div class="action-title">${esc(m.action.title || "Confirm Action")}</div>
+            <div class="action-detail">${esc(buildPreview(m.action))}</div>
             ${footer}
           `;
           box.appendChild(card);
@@ -748,264 +849,233 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    function buildActionPreview(a) {
-      switch (a.type) {
-        case "add_expense":
-          return `Amount: ₹${a.amount} | Category: ${a.category || "General"} | Note: ${a.note || "-"}`;
-        case "add_task":
-          return `Task: ${a.text || a.title} | When: ${a.due || "Today"}`;
-        case "save_note":
-          return `Note: ${a.content || a.title}`;
-        case "save_memory":
-          return `Remember: ${a.fact || a.content}`;
-        case "draft_whatsapp":
-          return `To: ${a.phone || "Choose contact"} | Message: ${a.message}`;
-        case "draft_email":
-          return `To: ${a.to || "Choose recipient"} | Subject: ${a.subject || "-"} | Body: ${a.body}`;
-        default:
-          return JSON.stringify(a);
-      }
-    }
-
     function executeAction(msgId, approve) {
       const msg = state.messages.find(m => m.id === msgId);
       if (!msg || msg.status !== "pending") return;
-
       const a = msg.action;
+
       if (!approve) {
         msg.status = "rejected";
         state.logs.unshift({ id: uid(), type: a.type, status: "rejected", text: a.title || a.type, ts: Date.now() });
-        saveState();
-        renderMessages();
-        renderHub();
+        saveState(); renderMessages(); renderHome(); renderHub();
         return;
       }
 
       msg.status = "approved";
       if (a.type === "add_expense") {
-        state.expenses.unshift({
-          id: uid(),
-          amount: Number(a.amount) || 0,
-          category: a.category || "General",
-          note: a.note || a.title || "Expense",
-          ts: Date.now()
-        });
+        state.expenses.unshift({ id: uid(), amount: Number(a.amount) || 0, category: a.category || "Daily", note: a.note || a.title, ts: Date.now() });
       } else if (a.type === "add_task") {
-        state.tasks.unshift({
-          id: uid(),
-          text: a.text || a.title || "Task",
-          due: a.due || "Today",
-          done: false,
-          ts: Date.now()
-        });
-      } else if (a.type === "save_note") {
-        state.notes.unshift({
-          id: uid(),
-          title: a.title || "Note",
-          content: a.content || "",
-          ts: Date.now()
-        });
+        state.tasks.unshift({ id: uid(), text: a.text || a.title, due: a.due || "Today", done: false, ts: Date.now() });
+      } else if (a.type === "add_goal") {
+        state.goals.unshift({ id: uid(), goal: a.goal || a.title, target: a.target || "Ongoing", ts: Date.now() });
       } else if (a.type === "save_memory") {
-        state.memory.unshift({
-          id: uid(),
-          fact: a.fact || a.content || a.title,
-          ts: Date.now()
-        });
+        state.memory.unshift({ id: uid(), fact: a.fact || a.content || a.title, ts: Date.now() });
+      } else if (a.type === "build_miniapp") {
+        const appObj = { id: uid(), title: a.title || "Custom Tool", html: a.html || "<h3>App ready</h3>", ts: Date.now() };
+        state.miniapps.unshift(appObj);
+        openMiniApp(appObj);
       } else if (a.type === "draft_whatsapp") {
-        const cleanPhone = String(a.phone || "").replace(/\D/g, "");
-        const url = cleanPhone
-          ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(a.message || "")}`
-          : `https://wa.me/?text=${encodeURIComponent(a.message || "")}`;
-        window.open(url, "_blank");
+        const phone = String(a.phone || "").replace(/\D/g, "");
+        window.open(phone ? `https://wa.me/${phone}?text=${encodeURIComponent(a.message || "")}` : `https://wa.me/?text=${encodeURIComponent(a.message || "")}`, "_blank");
       } else if (a.type === "draft_email") {
-        const url = `mailto:${encodeURIComponent(a.to || "")}?subject=${encodeURIComponent(a.subject || "")}&body=${encodeURIComponent(a.body || "")}`;
-        window.location.href = url;
+        window.location.href = `mailto:${encodeURIComponent(a.to || "")}?subject=${encodeURIComponent(a.subject || "")}&body=${encodeURIComponent(a.body || "")}`;
       }
 
-      state.logs.unshift({
-        id: uid(),
-        type: a.type,
-        status: "approved",
-        text: `${a.title || a.type}: ${buildActionPreview(a)}`,
-        ts: Date.now()
-      });
+      state.logs.unshift({ id: uid(), type: a.type, status: "approved", text: `${a.title || a.type}: ${buildPreview(a)}`, ts: Date.now() });
+      saveState(); renderMessages(); renderHome(); renderHub();
+    }
 
-      saveState();
-      renderMessages();
-      renderHub();
+    function openMiniApp(appObj) {
+      document.getElementById("miniappTitle").textContent = appObj.title;
+      document.getElementById("miniappFrame").srcdoc = appObj.html;
+      document.getElementById("miniappOverlay").classList.add("open");
     }
 
     function renderHub() {
-      const container = document.getElementById("hubContent");
-      if (currentSubtab === "tasks") {
-        if (!state.tasks.length) {
-          container.innerHTML = `<div class="empty">Abhi koi task nahi hai. Chat mein bolo: "Kal 8 baje gym ka task add karo"</div>`;
+      const c = document.getElementById("hubContent");
+      if (currentSubtab === "miniapps") {
+        if (!state.miniapps.length) {
+          c.innerHTML = `<div class="empty">Abhi koi custom Mini-App nahi hai.<br><br>Chat mein bolo:<br><b>"Ek Daily Profit Calculator mini-app banao"</b></div>`;
           return;
         }
-        container.innerHTML = `<div class="list">${state.tasks.map(t => `
+        c.innerHTML = `<div class="list">${state.miniapps.map(a => `
+          <div class="item">
+            <div class="item-main">
+              <div class="item-title">🧩 ${esc(a.title)}</div>
+              <div class="item-meta">Built ${fmtTime(a.ts)}</div>
+            </div>
+            <button class="mini-btn" data-open-app="${a.id}">Open</button>
+            <button class="mini-btn" data-del="miniapps" data-id="${a.id}">✕</button>
+          </div>
+        `).join("")}</div>`;
+      } else if (currentSubtab === "tasks") {
+        c.innerHTML = state.tasks.length ? `<div class="list">${state.tasks.map(t => `
           <div class="item">
             <div class="item-main">
               <div class="item-title ${t.done ? "done" : ""}">${esc(t.text)}</div>
-              <div class="item-meta">Due: ${esc(t.due)} • ${formatTime(t.ts)}</div>
+              <div class="item-meta">${esc(t.due)} • ${fmtTime(t.ts)}</div>
             </div>
-            <button class="mini-btn" data-task-toggle="${t.id}">${t.done ? "Undo" : "Done"}</button>
+            <button class="mini-btn" data-toggle-task="${t.id}">${t.done ? "Undo" : "Done"}</button>
             <button class="mini-btn" data-del="tasks" data-id="${t.id}">✕</button>
           </div>
-        `).join("")}</div>`;
+        `).join("")}</div>` : `<div class="empty">Koi task nahi hai.</div>`;
       } else if (currentSubtab === "expenses") {
-        const total = state.expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
-        const listHtml = state.expenses.length
-          ? `<div class="list">${state.expenses.map(e => `
-              <div class="item">
-                <div class="item-main">
-                  <div class="item-title">₹${esc(e.amount)} • ${esc(e.note)}</div>
-                  <div class="item-meta">${esc(e.category)} • ${formatTime(e.ts)}</div>
-                </div>
-                <button class="mini-btn" data-del="expenses" data-id="${e.id}">✕</button>
-              </div>
-            `).join("")}</div>`
-          : `<div class="empty">Koi expense record nahi hai. Chat mein bolo: "Aaj chai ke 50 rupaye kharch hue"</div>`;
-        container.innerHTML = `
-          <div class="stat-card" style="margin-bottom:12px;">
+        const total = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+        c.innerHTML = `
+          <div class="stat" style="margin-bottom:10px;">
             <div class="stat-label">Total Tracked Expenses</div>
             <div class="stat-val">₹${total.toLocaleString("en-IN")}</div>
           </div>
-          ${listHtml}
+          ${state.expenses.length ? `<div class="list">${state.expenses.map(e => `
+            <div class="item">
+              <div class="item-main">
+                <div class="item-title">₹${esc(e.amount)} • ${esc(e.note)}</div>
+                <div class="item-meta">${esc(e.category)} • ${fmtTime(e.ts)}</div>
+              </div>
+              <button class="mini-btn" data-del="expenses" data-id="${e.id}">✕</button>
+            </div>
+          `).join("")}</div>` : `<div class="empty">Koi expense logged nahi hai.</div>`}
         `;
-      } else if (currentSubtab === "notes") {
-        if (!state.notes.length) {
-          container.innerHTML = `<div class="empty">Koi note save nahi hai.</div>`;
-          return;
-        }
-        container.innerHTML = `<div class="list">${state.notes.map(n => `
+      } else if (currentSubtab === "goals") {
+        c.innerHTML = state.goals.length ? `<div class="list">${state.goals.map(g => `
           <div class="item">
             <div class="item-main">
-              <div class="item-title">${esc(n.title)}</div>
-              <div class="item-meta">${esc(n.content)} • ${formatTime(n.ts)}</div>
+              <div class="item-title">🎯 ${esc(g.goal)}</div>
+              <div class="item-meta">Target: ${esc(g.target)} • ${fmtTime(g.ts)}</div>
             </div>
-            <button class="mini-btn" data-del="notes" data-id="${n.id}">✕</button>
+            <button class="mini-btn" data-del="goals" data-id="${g.id}">✕</button>
           </div>
-        `).join("")}</div>`;
+        `).join("")}</div>` : `<div class="empty">Koi goal set nahi hai.</div>`;
       } else if (currentSubtab === "memory") {
-        if (!state.memory.length) {
-          container.innerHTML = `<div class="empty">Agent ne abhi tak koi personal memory save nahi ki hai.</div>`;
-          return;
-        }
-        container.innerHTML = `<div class="list">${state.memory.map(m => `
+        c.innerHTML = state.memory.length ? `<div class="list">${state.memory.map(m => `
           <div class="item">
             <div class="item-main">
               <div class="item-title">${esc(m.fact)}</div>
-              <div class="item-meta">Saved ${formatTime(m.ts)}</div>
+              <div class="item-meta">Saved ${fmtTime(m.ts)}</div>
             </div>
             <button class="mini-btn" data-del="memory" data-id="${m.id}">✕</button>
           </div>
-        `).join("")}</div>`;
-      } else if (currentSubtab === "log") {
-        if (!state.logs.length) {
-          container.innerHTML = `<div class="empty">Approval activity log abhi khali hai.</div>`;
-          return;
-        }
-        container.innerHTML = `<div class="list">${state.logs.map(l => `
+        `).join("")}</div>` : `<div class="empty">Koi saved memory nahi hai.</div>`;
+      } else {
+        c.innerHTML = state.logs.length ? `<div class="list">${state.logs.map(l => `
           <div class="item">
             <div class="item-main">
               <div class="item-title">${l.status === "approved" ? "✓" : "✕"} ${esc(l.text)}</div>
-              <div class="item-meta">${esc(l.type)} • ${esc(l.status)} • ${formatTime(l.ts)}</div>
+              <div class="item-meta">${esc(l.type)} • ${fmtTime(l.ts)}</div>
             </div>
           </div>
-        `).join("")}</div>`;
+        `).join("")}</div>` : `<div class="empty">Activity log khali hai.</div>`;
+      }
+    }
+
+    function speak(text, onDone) {
+      if (!state.settings.tts || !("speechSynthesis" in window)) {
+        if (onDone) onDone();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text.replace(/[*_`#]/g, ""));
+        u.lang = "hi-IN";
+        u.onend = () => { if (onDone) onDone(); };
+        u.onerror = () => { if (onDone) onDone(); };
+        window.speechSynthesis.speak(u);
+      } catch {
+        if (onDone) onDone();
       }
     }
 
     function buildSystemPrompt() {
-      const memText = state.memory.length
-        ? state.memory.slice(0, 15).map(m => `- ${m.fact}`).join("\n")
-        : "- None saved yet";
-      const totalExp = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-      const pendingTasks = state.tasks.filter(t => !t.done).slice(0, 10).map(t => `- ${t.text} (${t.due})`).join("\n") || "- None";
+      const conn = state.settings.connectors;
+      const enabled = [];
+      if (conn.expenses) enabled.push(`{"type":"add_expense","title":"Add Expense","amount":150,"category":"Petrol","note":"..."}`);
+      if (conn.tasks) enabled.push(`{"type":"add_task","title":"Add Task","text":"...","due":"Tomorrow 8 AM"}`);
+      if (conn.goals) enabled.push(`{"type":"add_goal","title":"Add Goal","goal":"...","target":"..."}`);
+      if (conn.memory) enabled.push(`{"type":"save_memory","title":"Save Memory","fact":"..."}`);
+      if (conn.whatsapp) enabled.push(`{"type":"draft_whatsapp","title":"WhatsApp Draft","phone":"","message":"..."}`);
+      if (conn.email) enabled.push(`{"type":"draft_email","title":"Email Draft","to":"","subject":"...","body":"..."}`);
+      if (conn.miniapps) enabled.push(`{"type":"build_miniapp","title":"App Title","html":"<!DOCTYPE html>...complete dark-themed mobile HTML+CSS+JS interactive app..."}`);
 
-      return `You are "${state.settings.agentName}", a personal AI agent inspired by Muse.
+      const mem = conn.memory && state.memory.length
+        ? state.memory.slice(0, 12).map(m => `- ${m.fact}`).join("\n")
+        : "- None";
+
+      return `You are "${state.settings.agentName}", a personal AI agent inspired by Meta's Muse (muse.ai).
 Personality: ${state.settings.persona}
+Memory:
+${mem}
 
-User Memory:
-${memText}
+Return ONLY valid JSON (no markdown code fences) with this exact shape:
+{"reply":"Helpful response","actions":[]}
 
-Active Tasks:
-${pendingTasks}
-Total Expenses Logged: ₹${totalExp}
+Available approval-first actions:
+${enabled.join("\n")}
 
-CRITICAL OUTPUT RULE:
-Always respond ONLY with valid JSON (no markdown fences, no extra text) in this exact format:
-{
-  "reply": "Short helpful reply to the user",
-  "actions": []
-}
+If the user asks you to build a calculator, tracker, dashboard, or mini-app, include a "build_miniapp" action with complete, working, self-contained dark-mode HTML/CSS/JS inside "html".`;
+    }
 
-When the user asks to save/track/schedule/remember/draft something, add objects to "actions" so the app can show an Approval Card before executing. Supported action types:
-1. {"type":"add_expense","title":"Add Expense","amount":250,"category":"Transport","note":"Chai and petrol"}
-2. {"type":"add_task","title":"Add Task","text":"Gym workout","due":"Tomorrow 8 AM"}
-3. {"type":"save_note","title":"Save Note","content":"..."}
-4. {"type":"save_memory","title":"Remember Fact","fact":"..."}
-5. {"type":"draft_whatsapp","title":"WhatsApp Draft","phone":"","message":"..."}
-6. {"type":"draft_email","title":"Email Draft","to":"","subject":"...","body":"..."}
-
-If no action is needed, keep "actions": [].`;
+    function demoProfitMiniAppHtml() {
+      return `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+      <style>body{margin:0;padding:18px;font-family:sans-serif;background:#0b0e17;color:#f4f6fb}
+      .card{background:#151a2a;padding:16px;border-radius:16px;border:1px solid #262e45}
+      label{display:block;font-size:12px;color:#99a3ba;margin:10px 0 4px}
+      input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #2e3752;background:#0b0e17;color:#fff;font-size:16px}
+      button{width:100%;margin-top:14px;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;font-weight:700;font-size:15px}
+      .out{margin-top:14px;font-size:24px;font-weight:700;color:#22c55e;text-align:center}</style></head>
+      <body><div class="card"><h3>Daily Profit Calculator</h3>
+      <label>Total Earning (₹)</label><input id="e" type="number" placeholder="1200">
+      <label>Petrol (₹)</label><input id="p" type="number" placeholder="150">
+      <label>Khana / Other (₹)</label><input id="k" type="number" placeholder="100">
+      <button onclick="calc()">Calculate Net Profit</button>
+      <div class="out" id="out">₹0</div></div>
+      <script>function calc(){const e=+document.getElementById('e').value||0,p=+document.getElementById('p').value||0,k=+document.getElementById('k').value||0;const n=e-p-k;const el=document.getElementById('out');el.textContent='Net Profit: ₹'+n;el.style.color=n>=0?'#22c55e':'#ef4444';}<\/script></body></html>`;
     }
 
     function offlineFallback(text) {
-      const lower = text.toLowerCase();
-      const numMatch = text.match(/(\d+(?:\.\d+)?)/);
-      if ((lower.includes("kharch") || lower.includes("expense") || lower.includes("rupaye") || lower.includes("rs") || lower.includes("₹")) && numMatch) {
+      const l = text.toLowerCase();
+      const num = text.match(/(\d+(?:\.\d+)?)/);
+      if (l.includes("mini-app") || l.includes("calculator") || l.includes("tracker") || l.includes("app bana")) {
         return {
-          reply: `Maine ₹${numMatch[1]} ka expense card ready kar diya hai. Save karne ke liye Approve dabao.`,
-          actions: [{ type: "add_expense", title: "Log Expense", amount: Number(numMatch[1]), category: "Daily", note: text }]
+          reply: "Maine aapke liye Daily Profit Calculator Mini-App ready kar diya hai! Approve karte hi open hoga.",
+          actions: [{ type: "build_miniapp", title: "Daily Profit Calculator", html: demoProfitMiniAppHtml() }]
         };
       }
-      if (lower.includes("whatsapp") || lower.includes("draft")) {
-        const msgPart = text.split(":")[1]?.trim() || text;
+      if ((l.includes("kharch") || l.includes("petrol") || l.includes("expense")) && num) {
         return {
-          reply: "WhatsApp message draft ready hai. Approve karte hi WhatsApp open hoga.",
-          actions: [{ type: "draft_whatsapp", title: "Send WhatsApp Draft", phone: "", message: msgPart }]
+          reply: `₹${num[1]} ka expense log karne ke liye Approve dabao.`,
+          actions: [{ type: "add_expense", title: "Log Expense", amount: Number(num[1]), category: "Daily", note: text }]
         };
       }
-      if (lower.includes("email") || lower.includes("mail")) {
+      if (l.includes("goal")) {
         return {
-          reply: "Email draft card bana diya hai. Check karke Approve karo.",
-          actions: [{ type: "draft_email", title: "Email Draft", to: "", subject: "Quick Update", body: text }]
+          reply: "Goal card ready hai. Save karne ke liye Approve karo.",
+          actions: [{ type: "add_goal", title: "Add Goal", goal: text, target: "Monthly" }]
         };
       }
-      if (lower.includes("yaad") || lower.includes("remember") || lower.includes("memory")) {
+      if (l.includes("whatsapp") || l.includes("draft")) {
         return {
-          reply: "Isko aapki long-term memory mein save karne ke liye Approve karo.",
-          actions: [{ type: "save_memory", title: "Save to Memory", fact: text }]
+          reply: "WhatsApp draft ready hai. Approve karke open karo.",
+          actions: [{ type: "draft_whatsapp", title: "WhatsApp Draft", phone: "", message: text.split(":")[1]?.trim() || text }]
         };
       }
-      if (lower.includes("task") || lower.includes("reminder") || lower.includes("yaad dila")) {
+      if (l.includes("task") || l.includes("reminder")) {
         return {
-          reply: "Task reminder card ready hai. Save karne ke liye Approve dabao.",
-          actions: [{ type: "add_task", title: "Add Task", text: text, due: "Upcoming" }]
-        };
-      }
-      if (lower.includes("note") || lower.includes("idea")) {
-        return {
-          reply: "Note save karne ke liye Approval card niche hai.",
-          actions: [{ type: "save_note", title: "Save Note", content: text }]
+          reply: "Task reminder card bana diya hai.",
+          actions: [{ type: "add_task", title: "Add Task", text, due: "Upcoming" }]
         };
       }
       return {
-        reply: "Abhi app Offline Demo Mode mein hai. Full AI chat ke liye Settings tab mein apni free Gemini ya OpenRouter API key paste karo! Tab tak expense, task, note, memory ya WhatsApp draft test kar sakte ho.",
+        reply: "Demo Mode active hai. Connect tab mein apni free Gemini key (gemini-3.5-flash-lite) daal kar full AI + Live Search unlock karo!",
         actions: []
       };
     }
 
-    function extractJson(raw) {
-      const cleaned = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/```$/i, "").trim();
-      try {
-        return JSON.parse(cleaned);
-      } catch {
-        const start = cleaned.indexOf("{");
-        const end = cleaned.lastIndexOf("}");
-        if (start !== -1 && end > start) {
-          try { return JSON.parse(cleaned.slice(start, end + 1)); } catch {}
+    function parseJson(raw) {
+      const c = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/```$/i, "").trim();
+      try { return JSON.parse(c); } catch {
+        const s = c.indexOf("{"), e = c.lastIndexOf("}");
+        if (s !== -1 && e > s) {
+          try { return JSON.parse(c.slice(s, e + 1)); } catch {}
         }
         return { reply: raw, actions: [] };
       }
@@ -1022,171 +1092,210 @@ If no action is needed, keep "actions": [].`;
         .map(m => ({ role: m.role === "user" ? "user" : "assistant", content: m.text }));
 
       if (state.settings.provider === "gemini") {
-        const model = state.settings.model.trim() || "gemini-2.5-flash";
+        const model = state.settings.model.trim() || "gemini-3.5-flash-lite";
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
-        const contents = history.map(h => ({
-          role: h.role === "assistant" ? "model" : "user",
-          parts: [{ text: h.content }]
-        }));
+        const contents = history.map(h => ({ role: h.role === "assistant" ? "model" : "user", parts: [{ text: h.content }] }));
         contents.push({ role: "user", parts: [{ text: userText }] });
+
+        const body = {
+          systemInstruction: { parts: [{ text: sys }] },
+          contents
+        };
+
+        if (state.settings.webSearch) {
+          body.tools = [{ google_search: {} }];
+        } else {
+          body.generationConfig = { responseMimeType: "application/json" };
+        }
 
         const res = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: sys }] },
-            contents,
-            generationConfig: { temperature: 0.4, responseMimeType: "application/json" }
-          })
+          body: JSON.stringify(body)
         });
         if (!res.ok) throw new Error(`Gemini error ${res.status}`);
         const data = await res.json();
-        const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-        return extractJson(text);
+        const text = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n") || "{}";
+        return state.settings.webSearch ? { reply: text, actions: [] } : parseJson(text);
       } else {
         const model = state.settings.model.trim() || "google/gemini-2.0-flash-exp:free";
         const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${key}`
-          },
-          body: JSON.stringify({
-            model,
-            messages: [
-              { role: "system", content: sys },
-              ...history,
-              { role: "user", content: userText }
-            ],
-            temperature: 0.4
-          })
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${key}` },
+          body: JSON.stringify({ model, messages: [{ role: "system", content: sys }, ...history, { role: "user", content: userText }] })
         });
         if (!res.ok) throw new Error(`OpenRouter error ${res.status}`);
         const data = await res.json();
-        const text = data.choices?.[0]?.message?.content || "{}";
-        return extractJson(text);
+        return parseJson(data.choices?.[0]?.message?.content || "{}");
       }
     }
 
-    async function handleSend() {
-      const input = document.getElementById("chatInput");
-      const text = input.value.trim();
+    async function sendPrompt(text, fromVoice = false) {
+      text = text.trim();
       if (!text) return;
-
-      input.value = "";
-      input.style.height = "auto";
       state.messages.push({ id: uid(), role: "user", text });
-
-      const typingId = uid();
-      state.messages.push({ id: typingId, role: "agent", text: "Soch raha hoon..." });
-      saveState();
-      renderMessages();
+      const tid = uid();
+      state.messages.push({ id: tid, role: "agent", text: state.settings.webSearch ? "Web search kar raha hoon..." : "Soch raha hoon..." });
+      saveState(); renderMessages();
 
       try {
-        const result = await callAI(text);
-        state.messages = state.messages.filter(m => m.id !== typingId);
-
-        if (result.reply) {
-          state.messages.push({ id: uid(), role: "agent", text: result.reply });
-          speak(result.reply);
-        }
-
-        if (Array.isArray(result.actions)) {
-          for (const action of result.actions) {
-            state.messages.push({
-              id: uid(),
-              kind: "action",
-              status: "pending",
-              action
+        const res = await callAI(text);
+        state.messages = state.messages.filter(m => m.id !== tid);
+        if (res.reply) {
+          state.messages.push({ id: uid(), role: "agent", text: res.reply });
+          if (fromVoice) {
+            document.getElementById("voiceState").textContent = "Speaking...";
+            document.getElementById("voiceSub").textContent = res.reply.slice(0, 140);
+            speak(res.reply, () => {
+              document.getElementById("voiceState").textContent = "Tap Mic to Speak";
             });
+          } else {
+            speak(res.reply);
+          }
+        }
+        if (Array.isArray(res.actions)) {
+          for (const a of res.actions) {
+            state.messages.push({ id: uid(), kind: "action", status: "pending", action: a });
           }
         }
       } catch (err) {
-        state.messages = state.messages.filter(m => m.id !== typingId);
-        state.messages.push({
-          id: uid(),
-          role: "agent",
-          text: `API call fail hui (${err.message}). Settings mein API key aur model name check karo.`
-        });
+        state.messages = state.messages.filter(m => m.id !== tid);
+        state.messages.push({ id: uid(), role: "agent", text: `Error: ${err.message}. Connect tab mein API key & model name check karo.` });
+        if (fromVoice) document.getElementById("voiceState").textContent = "Error — try again";
       }
+      saveState(); renderMessages(); renderHome();
+    }
 
-      saveState();
-      renderMessages();
+    function handleSend() {
+      const inp = document.getElementById("chatInput");
+      const val = inp.value;
+      inp.value = "";
+      inp.style.height = "auto";
+      sendPrompt(val);
     }
 
     // Event bindings
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.getElementById("heroChatBtn").addEventListener("click", () => switchTab("chat"));
     document.getElementById("sendBtn").addEventListener("click", handleSend);
+
     const chatInput = document.getElementById("chatInput");
     chatInput.addEventListener("keydown", e => {
-      if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        handleSend();
-      }
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); }
     });
     chatInput.addEventListener("input", () => {
       chatInput.style.height = "auto";
       chatInput.style.height = Math.min(chatInput.scrollHeight, 110) + "px";
     });
 
-    document.querySelectorAll(".chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        chatInput.value = chip.dataset.prompt;
-        handleSend();
+    document.querySelectorAll("[data-go-prompt]").forEach(el => {
+      el.addEventListener("click", () => {
+        switchTab("chat");
+        sendPrompt(el.dataset.goPrompt);
       });
+    });
+
+    document.querySelectorAll("[data-quick]").forEach(ch => {
+      ch.addEventListener("click", () => {
+        if (ch.id === "clearChatChip") {
+          if (confirm("Chat clear karein?")) {
+            state.messages = [defaultState.messages[0]];
+            saveState(); renderMessages();
+          }
+        } else {
+          sendPrompt(ch.dataset.quick);
+        }
+      });
+    });
+
+    document.getElementById("webSearchChip").addEventListener("click", () => {
+      state.settings.webSearch = !state.settings.webSearch;
+      saveState(); updateChrome();
     });
 
     document.getElementById("messages").addEventListener("click", e => {
-      const btn = e.target.closest("button[data-act]");
-      if (!btn) return;
-      executeAction(btn.dataset.id, btn.dataset.act === "approve");
+      const b = e.target.closest("button[data-act]");
+      if (b) executeAction(b.dataset.id, b.dataset.act === "approve");
     });
+
+    document.querySelectorAll(".subtab").forEach(b => b.addEventListener("click", () => {
+      currentSubtab = b.dataset.subtab;
+      document.querySelectorAll(".subtab").forEach(x => x.classList.toggle("active", x === b));
+      renderHub();
+    }));
 
     document.getElementById("hubContent").addEventListener("click", e => {
-      const toggle = e.target.closest("button[data-task-toggle]");
-      if (toggle) {
-        const t = state.tasks.find(x => x.id === toggle.dataset.taskToggle);
-        if (t) t.done = !t.done;
-        saveState();
-        renderHub();
+      const openBtn = e.target.closest("[data-open-app]");
+      if (openBtn) {
+        const appObj = state.miniapps.find(x => x.id === openBtn.dataset.openApp);
+        if (appObj) openMiniApp(appObj);
         return;
       }
-      const del = e.target.closest("button[data-del]");
+      const tog = e.target.closest("[data-toggle-task]");
+      if (tog) {
+        const t = state.tasks.find(x => x.id === tog.dataset.toggleTask);
+        if (t) t.done = !t.done;
+        saveState(); renderHub(); renderHome();
+        return;
+      }
+      const del = e.target.closest("[data-del]");
       if (del) {
-        const col = del.dataset.del;
-        state[col] = state[col].filter(x => x.id !== del.dataset.id);
-        saveState();
-        renderHub();
+        state[del.dataset.del] = state[del.dataset.del].filter(x => x.id !== del.dataset.id);
+        saveState(); renderHub(); renderHome();
       }
     });
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${tab}`));
-        if (tab === "hub") renderHub();
-      });
-    });
-
-    document.querySelectorAll(".subtab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentSubtab = btn.dataset.subtab;
-        document.querySelectorAll(".subtab").forEach(b => b.classList.toggle("active", b === btn));
-        renderHub();
-      });
+    document.getElementById("connectorsBox").addEventListener("click", e => {
+      const sw = e.target.closest("[data-conn]");
+      if (!sw) return;
+      const k = sw.dataset.conn;
+      state.settings.connectors[k] = !state.settings.connectors[k];
+      saveState(); renderConnectors();
     });
 
     document.getElementById("ttsToggle").addEventListener("click", () => {
       state.settings.tts = !state.settings.tts;
-      saveState();
-      updateHeader();
+      saveState(); updateChrome();
     });
 
-    document.getElementById("clearChatBtn").addEventListener("click", () => {
-      if (!confirm("Chat history clear karni hai?")) return;
-      state.messages = [defaultState.messages[0]];
-      saveState();
-      renderMessages();
+    document.getElementById("closeMiniappBtn").addEventListener("click", () => {
+      document.getElementById("miniappOverlay").classList.remove("open");
+      document.getElementById("miniappFrame").srcdoc = "";
+    });
+
+    // Voice Mode Overlay
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    function openVoice() {
+      document.getElementById("voiceOverlay").classList.add("open");
+      document.getElementById("voiceState").textContent = "Tap Mic to Speak";
+    }
+    document.getElementById("openVoiceTop").addEventListener("click", openVoice);
+    document.getElementById("heroVoiceBtn").addEventListener("click", openVoice);
+    document.getElementById("micBtn").addEventListener("click", openVoice);
+    document.getElementById("closeVoiceBtn").addEventListener("click", () => {
+      document.getElementById("voiceOverlay").classList.remove("open");
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
+    document.getElementById("voiceTalkBtn").addEventListener("click", () => {
+      if (!SpeechRec) {
+        document.getElementById("voiceState").textContent = "Voice not supported in this WebView";
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = "hi-IN";
+      document.getElementById("voiceState").textContent = "Listening...";
+      document.getElementById("voiceSub").textContent = "Bolo apna task ya sawaal...";
+      rec.onresult = e => {
+        const text = e.results?.[0]?.[0]?.transcript || "";
+        if (text) {
+          document.getElementById("voiceState").textContent = "Thinking...";
+          document.getElementById("voiceSub").textContent = `"${text}"`;
+          sendPrompt(text, true);
+        }
+      };
+      rec.onerror = () => { document.getElementById("voiceState").textContent = "Sunai nahi diya—dobara try karo"; };
+      rec.start();
     });
 
     // Settings
@@ -1200,70 +1309,39 @@ If no action is needed, keep "actions": [].`;
 
     document.getElementById("setProvider").addEventListener("change", e => {
       document.getElementById("setModel").value = e.target.value === "gemini"
-        ? "gemini-2.5-flash"
+        ? "gemini-3.5-flash-lite"
         : "google/gemini-2.0-flash-exp:free";
     });
 
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-      state.settings.agentName = document.getElementById("setAgentName").value.trim() || "My Muse";
+      state.settings.agentName = document.getElementById("setAgentName").value.trim() || "Muse";
       state.settings.persona = document.getElementById("setPersona").value.trim() || defaultState.settings.persona;
       state.settings.provider = document.getElementById("setProvider").value;
-      state.settings.model = document.getElementById("setModel").value.trim();
+      state.settings.model = document.getElementById("setModel").value.trim() || "gemini-3.5-flash-lite";
       state.settings.apiKey = document.getElementById("setApiKey").value.trim();
-      saveState();
-      updateHeader();
-      alert("Settings save ho gayi!");
+      saveState(); updateChrome();
+      alert("Saved!");
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "muse-ai-backup.json";
+      a.click();
     });
 
     document.getElementById("resetAllBtn").addEventListener("click", () => {
-      if (!confirm("Saara data (chat, tasks, expenses, memory) delete karein?")) return;
+      if (!confirm("Saara data delete karein?")) return;
       state = structuredClone(defaultState);
-      saveState();
-      loadSettingsUI();
-      updateHeader();
-      renderMessages();
-      renderHub();
+      saveState(); loadSettingsUI(); updateChrome(); renderHome(); renderMessages(); renderHub(); renderConnectors();
     });
-
-    // Voice Input
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const micBtn = document.getElementById("micBtn");
-    if (SpeechRec) {
-      recognition = new SpeechRec();
-      recognition.lang = "hi-IN";
-      recognition.interimResults = false;
-      recognition.onresult = e => {
-        const transcript = e.results?.[0]?.[0]?.transcript || "";
-        if (transcript) {
-          chatInput.value = transcript;
-          handleSend();
-        }
-      };
-      recognition.onend = () => {
-        listening = false;
-        micBtn.classList.remove("listening");
-      };
-      recognition.onerror = () => {
-        listening = false;
-        micBtn.classList.remove("listening");
-      };
-      micBtn.addEventListener("click", () => {
-        if (listening) {
-          recognition.stop();
-        } else {
-          listening = true;
-          micBtn.classList.add("listening");
-          recognition.start();
-        }
-      });
-    } else {
-      micBtn.style.opacity = "0.45";
-      micBtn.addEventListener("click", () => alert("Voice input is browser/WebView mein supported nahi hai."));
-    }
 
     // Init
     loadSettingsUI();
-    updateHeader();
+    renderConnectors();
+    updateChrome();
+    renderHome();
     renderMessages();
     renderHub();
   </script>
