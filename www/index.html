@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Muse AI</title>
+  <title>Muse AI v3</title>
   <style>
     :root {
       --bg: #07090f;
@@ -44,272 +44,125 @@
       position: relative;
     }
 
-    /* Living Orb Animation */
     .orb {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+      width: 34px; height: 34px; border-radius: 50%;
       background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
       box-shadow: 0 0 18px rgba(99,102,241,0.55);
       animation: spin 6s linear infinite, breathe 3.4s ease-in-out infinite;
       flex-shrink: 0;
     }
-
-    .orb-lg {
-      width: 112px;
-      height: 112px;
-      box-shadow: 0 0 48px rgba(99,102,241,0.5), 0 0 90px rgba(168,85,247,0.28);
-    }
-
-    .orb-xl {
-      width: 170px;
-      height: 170px;
-      box-shadow: 0 0 70px rgba(34,211,238,0.45), 0 0 120px rgba(168,85,247,0.4);
-    }
+    .orb-lg { width: 104px; height: 104px; box-shadow: 0 0 46px rgba(99,102,241,0.5), 0 0 84px rgba(168,85,247,0.28); }
+    .orb-xl { width: 168px; height: 168px; box-shadow: 0 0 70px rgba(34,211,238,0.45), 0 0 120px rgba(168,85,247,0.4); }
 
     @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes breathe {
-      0%, 100% { filter: brightness(1) saturate(1.1); }
-      50% { filter: brightness(1.22) saturate(1.3); }
-    }
+    @keyframes breathe { 0%, 100% { filter: brightness(1) saturate(1.1); } 50% { filter: brightness(1.22) saturate(1.3); } }
 
-    /* Header */
     .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      background: rgba(7,9,15,0.72);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px); background: rgba(7,9,15,0.75);
     }
-
     .brand { display: flex; align-items: center; gap: 11px; }
     .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
     .sub-status { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
     .dot.warn { background: var(--amber); }
-
     .header-btns { display: flex; gap: 8px; }
     .icon-btn {
-      width: 35px; height: 35px; border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text); font-size: 15px;
+      width: 35px; height: 35px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 15px;
       display: grid; place-items: center; cursor: pointer;
     }
     .icon-btn.active { border-color: var(--accent-3); background: rgba(34,211,238,0.16); }
 
-    /* Views */
     .views { flex: 1; overflow: hidden; position: relative; }
     .view { display: none; height: 100%; flex-direction: column; overflow-y: auto; }
     .view.active { display: flex; }
 
-    /* HOME VIEW (Muse-style proactive dashboard) */
-    .home-wrap {
-      padding: 18px 16px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
+    .home-wrap { padding: 16px 15px 24px; display: flex; flex-direction: column; gap: 15px; }
     .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-      padding: 20px 14px;
-      border-radius: 22px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 11px; padding: 18px 14px; border-radius: 22px;
       background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
       border: 1px solid var(--border);
     }
+    .hero h2 { font-size: 19px; font-weight: 700; }
+    .hero p { font-size: 12.5px; color: var(--muted); max-width: 310px; line-height: 1.45; }
+    .hero-cta { display: flex; gap: 10px; width: 100%; margin-top: 3px; }
 
-    .hero h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
-    .hero p { font-size: 13px; color: var(--muted); max-width: 300px; line-height: 1.45; }
-
-    .hero-cta {
-      display: flex;
-      gap: 10px;
-      width: 100%;
-      margin-top: 4px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; padding: 12px;
     }
-
-    .stat-label { font-size: 11.5px; color: var(--muted); }
-    .stat-val { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    .stat-label { font-size: 11px; color: var(--muted); }
+    .stat-val { font-size: 19px; font-weight: 700; margin-top: 3px; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
 
     .sec-title {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--muted);
     }
 
-    .prompt-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
+    .prompt-grid { display: flex; flex-direction: column; gap: 8px; }
     .prompt-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
     }
+    .prompt-card-title { font-size: 13px; font-weight: 600; }
+    .prompt-card-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .prompt-card-title { font-size: 13.5px; font-weight: 600; }
-    .prompt-card-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-
-    /* CHAT VIEW */
-    .messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 14px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
+    .messages { flex: 1; overflow-y: auto; padding: 14px 14px 10px; display: flex; flex-direction: column; gap: 11px; }
     .msg {
-      max-width: 88%;
-      padding: 11px 14px;
-      border-radius: 17px;
-      font-size: 14px;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      word-wrap: break-word;
+      max-width: 88%; padding: 11px 14px; border-radius: 17px;
+      font-size: 14px; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word;
     }
-
-    .msg.user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border-bottom-right-radius: 5px;
-    }
-
-    .msg.agent {
-      align-self: flex-start;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 5px;
-    }
+    .msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-bottom-right-radius: 5px; }
+    .msg.agent { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 5px; }
 
     .action-card {
-      align-self: flex-start;
-      width: 94%;
-      background: var(--surface-2);
-      border: 1px solid rgba(99,102,241,0.38);
-      border-radius: 16px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      align-self: flex-start; width: 94%; background: var(--surface-2);
+      border: 1px solid rgba(99,102,241,0.4); border-radius: 16px;
+      padding: 13px; display: flex; flex-direction: column; gap: 8px;
     }
-
-    .action-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--accent-3);
-    }
-
+    .action-badge { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-3); }
     .action-title { font-size: 14px; font-weight: 700; }
     .action-detail { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
     .action-btns { display: flex; gap: 8px; margin-top: 2px; }
 
     .btn {
-      flex: 1;
-      padding: 10px 12px;
-      border: none;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      flex: 1; padding: 10px 12px; border: none; border-radius: 12px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
     }
-
     .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
     .btn-soft { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-approve { background: var(--green); color: #05210e; }
     .btn-reject { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
     .btn-danger { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
-
     .action-status { font-size: 12px; font-weight: 700; }
     .action-status.approved { color: var(--green); }
     .action-status.rejected { color: var(--red); }
 
-    .chips {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 4px 14px 8px;
-      scrollbar-width: none;
-    }
+    .chips { display: flex; gap: 7px; overflow-x: auto; padding: 4px 14px 8px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
-
     .chip {
-      flex-shrink: 0;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 12px;
-      cursor: pointer;
+      flex-shrink: 0; padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); font-size: 12px; cursor: pointer;
     }
-
-    .chip.on {
-      border-color: var(--accent-3);
-      color: var(--accent-3);
-      background: rgba(34,211,238,0.12);
-    }
+    .chip.on { border-color: var(--accent-3); color: var(--accent-3); background: rgba(34,211,238,0.12); }
 
     .composer {
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      padding: 9px 12px 11px;
-      border-top: 1px solid var(--border);
-      background: rgba(7,9,15,0.95);
+      display: flex; align-items: flex-end; gap: 8px;
+      padding: 9px 12px 11px; border-top: 1px solid var(--border); background: rgba(7,9,15,0.95);
     }
-
     .composer textarea {
-      flex: 1;
-      resize: none;
-      max-height: 110px;
-      min-height: 42px;
-      padding: 10px 13px;
-      border-radius: 15px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      line-height: 1.4;
-      outline: none;
+      flex: 1; resize: none; max-height: 110px; min-height: 42px;
+      padding: 10px 13px; border-radius: 15px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 14px; line-height: 1.4; outline: none;
     }
-
-    .composer textarea:focus { border-color: var(--accent); }
-
     .round-btn {
       width: 42px; height: 42px; border-radius: 14px; border: none;
       display: grid; place-items: center; font-size: 17px; cursor: pointer; flex-shrink: 0;
@@ -317,104 +170,62 @@
     .mic-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
     .send-btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
 
-    /* TOOLS / HUB VIEW */
-    .pad { padding: 14px; display: flex; flex-direction: column; gap: 13px; }
+    .pad { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
     .subtabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
     .subtabs::-webkit-scrollbar { display: none; }
-
     .subtab {
-      flex-shrink: 0;
-      padding: 7px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      flex-shrink: 0; padding: 7px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .subtab.active {
-      background: rgba(99,102,241,0.22);
-      border-color: var(--accent);
-      color: var(--text);
-    }
+    .subtab.active { background: rgba(99,102,241,0.22); border-color: var(--accent); color: var(--text); }
 
-    .list { display: flex; flex-direction: column; gap: 9px; }
+    .list { display: flex; flex-direction: column; gap: 8px; }
     .item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .item-main { flex: 1; min-width: 0; }
     .item-title { font-size: 13.5px; font-weight: 600; }
     .item-title.done { text-decoration: line-through; color: var(--muted); }
     .item-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
     .mini-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 9px;
-      padding: 6px 9px;
-      font-size: 12px;
-      cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 9px; padding: 6px 9px; font-size: 11.5px; cursor: pointer;
     }
-    .empty { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .empty { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 
-    /* SETTINGS / CONNECTORS */
     .card-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 11px;
     }
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
     .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 13.5px;
-      outline: none;
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 13px; outline: none;
     }
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 0;
-    }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 3px 0; }
     .toggle-info { font-size: 13px; font-weight: 600; }
     .toggle-sub { font-size: 11px; color: var(--muted); }
     .switch {
-      width: 42px; height: 24px; border-radius: 999px;
-      background: #2b3245; position: relative; cursor: pointer; flex-shrink: 0;
-      transition: background 0.2s;
+      width: 42px; height: 24px; border-radius: 999px; background: #2b3245;
+      position: relative; cursor: pointer; flex-shrink: 0; transition: background 0.2s;
     }
     .switch.on { background: var(--accent); }
     .switch::after {
-      content: ""; width: 18px; height: 18px; border-radius: 50%;
-      background: #fff; position: absolute; top: 3px; left: 3px; transition: transform 0.2s;
+      content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff;
+      position: absolute; top: 3px; left: 3px; transition: transform 0.2s;
     }
     .switch.on::after { transform: translateX(18px); }
     .hint { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
 
-    /* Bottom Navigation */
     .nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--border);
-      background: rgba(17,21,33,0.96);
-      padding: 7px 4px 9px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border); background: rgba(17,21,33,0.96); padding: 7px 4px 9px;
     }
     .nav-btn {
       background: none; border: none; color: var(--muted);
@@ -422,41 +233,20 @@
       font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 3px 0;
     }
     .nav-btn.active { color: var(--text); }
-    .nav-btn.active .nav-icon { transform: scale(1.1); }
-    .nav-icon { font-size: 18px; transition: transform 0.15s; }
+    .nav-icon { font-size: 18px; }
 
-    /* Voice Mode Overlay */
     .voice-overlay, .miniapp-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(7,9,15,0.96);
-      z-index: 50;
-      display: none;
-      flex-direction: column;
-      max-width: 600px;
-      margin: 0 auto;
+      position: fixed; inset: 0; background: rgba(7,9,15,0.96);
+      z-index: 50; display: none; flex-direction: column; max-width: 600px; margin: 0 auto;
     }
     .voice-overlay.open, .miniapp-overlay.open { display: flex; }
-
     .voice-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      padding: 24px;
-      text-align: center;
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 22px; padding: 24px; text-align: center;
     }
     .voice-state { font-size: 18px; font-weight: 700; }
     .voice-sub { font-size: 13.5px; color: var(--muted); max-width: 300px; line-height: 1.45; }
-
-    .miniapp-frame {
-      flex: 1;
-      width: 100%;
-      border: none;
-      background: #0d111a;
-    }
+    .miniapp-frame { flex: 1; width: 100%; border: none; background: #0d111a; }
   </style>
 </head>
 <body>
@@ -465,15 +255,15 @@
       <div class="brand">
         <div class="orb"></div>
         <div>
-          <h1 id="headerName">Muse</h1>
+          <h1 id="headerName">Muse AI</h1>
           <div class="sub-status">
             <span class="dot" id="statusDot"></span>
-            <span id="statusText">Ready • Sentinel Approval ON</span>
+            <span id="statusText">v3 Ready</span>
           </div>
         </div>
       </div>
       <div class="header-btns">
-        <button class="icon-btn" id="openVoiceTop" title="Live Voice Mode">🎙️</button>
+        <button class="icon-btn" id="openVoiceTop" title="Voice Mode">🎙️</button>
         <button class="icon-btn" id="ttsToggle" title="Voice Reply">🔇</button>
       </div>
     </header>
@@ -484,8 +274,8 @@
         <div class="home-wrap">
           <div class="hero">
             <div class="orb orb-lg"></div>
-            <h2 id="heroGreeting">Hi! Kya kaam karein?</h2>
-            <p id="heroSub">Main aapke tasks, expenses, live research, goals aur custom mini-apps handle karta hoon—hamesha aapki approval ke saath.</p>
+            <h2 id="heroGreeting">Muse AI v3 Ready</h2>
+            <p>Voice orb, alarms, Income vs Expense profit dashboard, custom mini-apps, live search aur free cloud sync—ek hi APK mein.</p>
             <div class="hero-cta">
               <button class="btn btn-primary" id="heroVoiceBtn">🎙️ Voice Mode</button>
               <button class="btn btn-soft" id="heroChatBtn">💬 Open Chat</button>
@@ -494,50 +284,50 @@
 
           <div class="stats-grid">
             <div class="stat">
-              <div class="stat-label">Tracked Spend</div>
-              <div class="stat-val" id="statExpense">₹0</div>
+              <div class="stat-label">Total Income</div>
+              <div class="stat-val pos" id="statIncome">₹0</div>
             </div>
             <div class="stat">
-              <div class="stat-label">Active Tasks</div>
-              <div class="stat-val" id="statTasks">0</div>
+              <div class="stat-label">Total Expense</div>
+              <div class="stat-val neg" id="statExpense">₹0</div>
             </div>
             <div class="stat">
-              <div class="stat-label">Saved Goals</div>
-              <div class="stat-val" id="statGoals">0</div>
+              <div class="stat-label">Net Profit</div>
+              <div class="stat-val" id="statProfit">₹0</div>
             </div>
             <div class="stat">
-              <div class="stat-label">Built Mini-Apps</div>
-              <div class="stat-val" id="statApps">0</div>
+              <div class="stat-label">Active Tasks / Apps</div>
+              <div class="stat-val" id="statTasksApps">0 / 0</div>
             </div>
           </div>
 
-          <div class="sec-title">Try with Muse</div>
+          <div class="sec-title">Quick Actions</div>
           <div class="prompt-grid">
-            <div class="prompt-card" data-go-prompt="Ek interactive Daily Profit Calculator mini-app banao jisme Earning, Petrol, Khana input karke Net Profit nikle">
+            <div class="prompt-card" data-go-prompt="Aaj 1200 rupaye delivery earning hui">
               <div>
-                <div class="prompt-card-title">🛠️ Build a Mini-App for me</div>
-                <div class="prompt-card-sub">Daily profit calculator, tracker ya planner turant banwayein</div>
+                <div class="prompt-card-title">📈 Log Income</div>
+                <div class="prompt-card-sub">Delivery earning ya business sale add karo</div>
               </div>
               <span>→</span>
             </div>
-            <div class="prompt-card" data-go-prompt="Aaj petrol ke 150 aur chai ke 30 rupaye kharch hue">
+            <div class="prompt-card" data-go-prompt="Aaj petrol ke 150 rupaye kharch hue">
               <div>
-                <div class="prompt-card-title">💰 Log Expense with Approval</div>
-                <div class="prompt-card-sub">Auto-calculate daily spend in ₹</div>
+                <div class="prompt-card-title">💸 Log Expense</div>
+                <div class="prompt-card-sub">Net profit dashboard automatically update hoga</div>
               </div>
               <span>→</span>
             </div>
-            <div class="prompt-card" data-go-prompt="Mera goal add karo: Har mahine 10000 savings karna">
+            <div class="prompt-card" data-go-prompt="10 minute baad chai break ka reminder lagao">
               <div>
-                <div class="prompt-card-title">🎯 Track a Personal Goal</div>
-                <div class="prompt-card-sub">Fitness, business ya savings target</div>
+                <div class="prompt-card-title">⏰ Set Real Alarm Notification</div>
+                <div class="prompt-card-sub">App band hone par bhi Android notification bajega</div>
               </div>
               <span>→</span>
             </div>
-            <div class="prompt-card" data-go-prompt="Rahul ko WhatsApp draft banao: Bhai kal milte hain 5 baje">
+            <div class="prompt-card" data-go-prompt="Ek interactive Daily Profit Calculator mini-app banao">
               <div>
-                <div class="prompt-card-title">📲 Draft WhatsApp / Email</div>
-                <div class="prompt-card-sub">Approve karte hi pre-filled app khulega</div>
+                <div class="prompt-card-title">🧩 Build Custom Mini-App</div>
+                <div class="prompt-card-sub">Chat se live calculator, tracker ya tool banwao</div>
               </div>
               <span>→</span>
             </div>
@@ -550,25 +340,25 @@
         <div class="messages" id="messages"></div>
         <div class="chips">
           <button class="chip" id="webSearchChip">🌐 Live Search: OFF</button>
+          <button class="chip" data-quick="Aaj 1200 rupaye income hui">+ Income</button>
           <button class="chip" data-quick="Aaj 200 rupaye petrol kharch hua">+ Expense</button>
-          <button class="chip" data-quick="Kal subah 8 baje gym ka task add karo">+ Task</button>
-          <button class="chip" data-quick="Ek simple EMI Calculator mini-app banao">+ Mini-App</button>
-          <button class="chip" data-quick="Clear" id="clearChatChip">🗑️ Clear</button>
+          <button class="chip" data-quick="Kal subah 8 baje gym ka reminder lagao">+ Alarm</button>
+          <button class="chip" id="clearChatChip">🗑️ Clear</button>
         </div>
         <div class="composer">
-          <button class="round-btn mic-btn" id="micBtn" title="Voice Mode">🎙️</button>
-          <textarea id="chatInput" rows="1" placeholder="Muse ko koi task ya app banane ko bolo..."></textarea>
-          <button class="round-btn send-btn" id="sendBtn" title="Send">➤</button>
+          <button class="round-btn mic-btn" id="micBtn">🎙️</button>
+          <textarea id="chatInput" rows="1" placeholder="Muse ko task, income ya alarm bolo..."></textarea>
+          <button class="round-btn send-btn" id="sendBtn">➤</button>
         </div>
       </section>
 
-      <!-- TOOLS / HUB -->
+      <!-- TOOLS -->
       <section class="view" id="view-tools">
         <div class="pad">
           <div class="subtabs">
-            <button class="subtab active" data-subtab="miniapps">Mini-Apps</button>
-            <button class="subtab" data-subtab="tasks">Tasks</button>
-            <button class="subtab" data-subtab="expenses">Expenses</button>
+            <button class="subtab active" data-subtab="profit">Profit</button>
+            <button class="subtab" data-subtab="tasks">Alarms & Tasks</button>
+            <button class="subtab" data-subtab="miniapps">Mini-Apps</button>
             <button class="subtab" data-subtab="goals">Goals</button>
             <button class="subtab" data-subtab="memory">Memory</button>
             <button class="subtab" data-subtab="log">Log</button>
@@ -583,20 +373,18 @@
           <div class="sec-title">App Connectors (Permissions)</div>
           <div class="card-box" id="connectorsBox"></div>
 
-          <div class="sec-title">Agent Identity</div>
+          <div class="sec-title">Android Alarms</div>
           <div class="card-box">
-            <div class="field">
-              <label>Agent Name</label>
-              <input id="setAgentName" placeholder="Muse" />
-            </div>
-            <div class="field">
-              <label>Personality / Instructions</label>
-              <textarea id="setPersona" rows="2"></textarea>
-            </div>
+            <div class="hint">App band hone par bhi reminder notification ke liye test button dabao aur Notification permission Allow karo.</div>
+            <button class="btn btn-soft" id="testAlarmBtn">🔔 Test Alarm (5 sec)</button>
           </div>
 
           <div class="sec-title">AI Brain</div>
           <div class="card-box">
+            <div class="field">
+              <label>Agent Name</label>
+              <input id="setAgentName" />
+            </div>
             <div class="field">
               <label>Provider</label>
               <select id="setProvider">
@@ -609,14 +397,33 @@
               <input id="setModel" placeholder="gemini-3.5-flash-lite" />
             </div>
             <div class="field">
-              <label>API Key (Stored locally on phone)</label>
+              <label>API Key (Stored locally)</label>
               <input id="setApiKey" type="password" placeholder="Paste API key" />
             </div>
             <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
           </div>
 
+          <div class="sec-title">Free Cloud Sync (Google Sheets)</div>
           <div class="card-box">
-            <button class="btn btn-soft" id="exportBtn">Export Backup (JSON)</button>
+            <div class="field">
+              <label>Apps Script Web App URL</label>
+              <input id="setSyncUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div class="hint">Zip mein di gayi <code>google-apps-script.js</code> ko free Google Sheet mein deploy karke URL yahan paste karo.</div>
+            <div class="row2">
+              <button class="btn btn-primary" id="syncPushBtn">☁️ Push Sync</button>
+              <button class="btn btn-soft" id="syncPullBtn">⬇️ Pull Restore</button>
+            </div>
+            <div class="row2">
+              <button class="btn btn-soft" id="exportBtn">Export JSON</button>
+              <label class="btn btn-soft" style="text-align:center;">
+                Import JSON
+                <input id="importInput" type="file" accept="application/json" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="card-box">
             <button class="btn btn-danger" id="resetAllBtn">Reset All Data</button>
           </div>
         </div>
@@ -624,40 +431,28 @@
     </main>
 
     <nav class="nav">
-      <button class="nav-btn active" data-tab="home">
-        <span class="nav-icon">✨</span>
-        <span>Home</span>
-      </button>
-      <button class="nav-btn" data-tab="chat">
-        <span class="nav-icon">💬</span>
-        <span>Muse</span>
-      </button>
-      <button class="nav-btn" data-tab="tools">
-        <span class="nav-icon">🧩</span>
-        <span>Tools</span>
-      </button>
-      <button class="nav-btn" data-tab="settings">
-        <span class="nav-icon">🔗</span>
-        <span>Connect</span>
-      </button>
+      <button class="nav-btn active" data-tab="home"><span class="nav-icon">✨</span><span>Home</span></button>
+      <button class="nav-btn" data-tab="chat"><span class="nav-icon">💬</span><span>Muse</span></button>
+      <button class="nav-btn" data-tab="tools"><span class="nav-icon">📊</span><span>Tools</span></button>
+      <button class="nav-btn" data-tab="settings"><span class="nav-icon">🔗</span><span>Connect</span></button>
     </nav>
   </div>
 
-  <!-- LIVE VOICE MODE OVERLAY -->
+  <!-- VOICE OVERLAY -->
   <div class="voice-overlay" id="voiceOverlay">
     <header class="header">
       <div class="brand"><strong>Live Voice Mode</strong></div>
       <button class="icon-btn" id="closeVoiceBtn">✕</button>
     </header>
     <div class="voice-body">
-      <div class="orb orb-xl" id="voiceOrb"></div>
+      <div class="orb orb-xl"></div>
       <div class="voice-state" id="voiceState">Tap Mic to Speak</div>
-      <div class="voice-sub" id="voiceSub">Bolo—main sununga, sochunga, aur jawab dunga.</div>
-      <button class="btn btn-primary" style="flex:0; padding:14px 28px;" id="voiceTalkBtn">🎙️ Speak Now</button>
+      <div class="voice-sub" id="voiceSub">Task, income, expense ya alarm bolo.</div>
+      <button class="btn btn-primary" style="flex:0;padding:14px 28px;" id="voiceTalkBtn">🎙️ Speak Now</button>
     </div>
   </div>
 
-  <!-- MINI-APP RUNNER OVERLAY -->
+  <!-- MINI-APP OVERLAY -->
   <div class="miniapp-overlay" id="miniappOverlay">
     <header class="header">
       <div class="brand"><strong id="miniappTitle">Mini-App</strong></div>
@@ -667,20 +462,21 @@
   </div>
 
   <script>
-    const STORE_KEY = "muse_ai_v2";
+    const STORE_KEY = "muse_ai_v3";
 
     const defaultState = {
       settings: {
-        agentName: "Muse",
-        persona: "Smart, warm personal AI agent like Meta's Muse. Speaks crisp natural Hinglish (Roman script) and proposes safe approval-first actions.",
+        agentName: "Muse AI",
+        persona: "Smart, warm personal AI agent like Meta's Muse. Speaks crisp Hinglish (Roman script) and proposes safe approval-first actions.",
         provider: "gemini",
         model: "gemini-3.5-flash-lite",
         apiKey: "",
+        syncUrl: "",
         tts: true,
         webSearch: false,
         connectors: {
           memory: true,
-          expenses: true,
+          finance: true,
           tasks: true,
           goals: true,
           whatsapp: true,
@@ -692,11 +488,12 @@
         {
           id: "w1",
           role: "agent",
-          text: "Hi! Main aapka upgraded Muse agent hoon. Task plan karo, expense track karo, live web search chalao, ya mujhse apna custom **Mini-App / Calculator** banwao. Har action se pehle Approval card aayega."
+          text: "Muse AI v3 ready hai! Ab isme **Income vs Expense Net Profit Dashboard**, **Asli Android Reminder Alarms**, **Custom App Icon**, **Mini-App Builder**, aur **Free Google Sheets Cloud Sync** sab ek saath hai."
         }
       ],
-      tasks: [],
+      income: [],
       expenses: [],
+      tasks: [],
       goals: [],
       memory: [],
       miniapps: [],
@@ -704,7 +501,7 @@
     };
 
     let state = loadState();
-    let currentSubtab = "miniapps";
+    let currentSubtab = "profit";
 
     function loadState() {
       try {
@@ -743,9 +540,37 @@
     }
 
     function fmtTime(ts = Date.now()) {
-      return new Date(ts).toLocaleString("en-IN", {
-        day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
-      });
+      return new Date(ts).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    }
+
+    // Native Android Local Notifications helper
+    async function scheduleAlarm(title, body, whenMs) {
+      const ln = window.Capacitor?.Plugins?.LocalNotifications;
+      const fireAt = whenMs && whenMs > Date.now() ? new Date(whenMs) : new Date(Date.now() + 5000);
+      if (ln) {
+        try {
+          const perm = await ln.requestPermissions();
+          if (perm.display === "granted") {
+            await ln.schedule({
+              notifications: [{
+                id: Math.floor(Math.random() * 2000000000),
+                title: title || "Muse AI Reminder",
+                body: body || "Time for your task!",
+                schedule: { at: fireAt }
+              }]
+            });
+            return true;
+          }
+        } catch (e) {
+          console.log("Notification error", e);
+        }
+      }
+      // Browser fallback notification
+      if ("Notification" in window && Notification.permission === "granted") {
+        setTimeout(() => new Notification(title, { body }), Math.max(0, fireAt.getTime() - Date.now()));
+        return true;
+      }
+      return false;
     }
 
     function switchTab(tab) {
@@ -753,47 +578,51 @@
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${tab}`));
       if (tab === "home") renderHome();
       if (tab === "tools") renderHub();
-      if (tab === "chat") {
-        const box = document.getElementById("messages");
-        box.scrollTop = box.scrollHeight;
-      }
+      if (tab === "chat") document.getElementById("messages").scrollTop = 999999;
     }
 
     function updateChrome() {
-      const name = state.settings.agentName || "Muse";
+      const name = state.settings.agentName || "Muse AI";
       document.getElementById("headerName").textContent = name;
-      document.getElementById("heroGreeting").textContent = `${name} is ready for you`;
+      document.getElementById("heroGreeting").textContent = `${name} is ready`;
       const hasKey = Boolean(state.settings.apiKey.trim());
       document.getElementById("statusDot").className = hasKey ? "dot" : "dot warn";
       document.getElementById("statusText").textContent = hasKey
-        ? `${state.settings.model} • Connected`
-        : "Demo Mode • Add key in Connect";
+        ? `${state.settings.model} • v3 Live`
+        : "Demo Mode • Add API key in Connect";
       const ttsBtn = document.getElementById("ttsToggle");
       ttsBtn.textContent = state.settings.tts ? "🔊" : "🔇";
       ttsBtn.classList.toggle("active", state.settings.tts);
-
       const wsChip = document.getElementById("webSearchChip");
       wsChip.textContent = state.settings.webSearch ? "🌐 Live Search: ON" : "🌐 Live Search: OFF";
       wsChip.classList.toggle("on", state.settings.webSearch);
     }
 
+    function totals() {
+      const inc = state.income.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const exp = state.expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+      return { inc, exp, net: inc - exp };
+    }
+
     function renderHome() {
-      const total = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-      document.getElementById("statExpense").textContent = `₹${total.toLocaleString("en-IN")}`;
-      document.getElementById("statTasks").textContent = state.tasks.filter(t => !t.done).length;
-      document.getElementById("statGoals").textContent = state.goals.length;
-      document.getElementById("statApps").textContent = state.miniapps.length;
+      const { inc, exp, net } = totals();
+      document.getElementById("statIncome").textContent = `₹${inc.toLocaleString("en-IN")}`;
+      document.getElementById("statExpense").textContent = `₹${exp.toLocaleString("en-IN")}`;
+      const pEl = document.getElementById("statProfit");
+      pEl.textContent = `₹${net.toLocaleString("en-IN")}`;
+      pEl.className = `stat-val ${net >= 0 ? "pos" : "neg"}`;
+      document.getElementById("statTasksApps").textContent = `${state.tasks.filter(t => !t.done).length} / ${state.miniapps.length}`;
     }
 
     function renderConnectors() {
       const defs = [
-        ["memory", "Long-Term Memory", "Remember your name, style & facts"],
-        ["expenses", "Expense Tracker", "Log and total daily spending"],
-        ["tasks", "Tasks & Reminders", "Manage your action list"],
-        ["goals", "Personal Goals", "Track fitness, savings & targets"],
+        ["finance", "Income & Expense Tracker", "Net profit dashboard & chart"],
+        ["tasks", "Alarms & Reminders", "Native Android notifications"],
+        ["memory", "Long-Term Memory", "Remember preferences & facts"],
+        ["goals", "Personal Goals", "Savings & daily targets"],
         ["whatsapp", "WhatsApp Drafts", "Pre-filled message cards"],
         ["email", "Email Drafts", "Mail composer drafts"],
-        ["miniapps", "Mini-App Builder", "Build custom trackers & calculators"]
+        ["miniapps", "Mini-App Builder", "Custom calculators & trackers"]
       ];
       document.getElementById("connectorsBox").innerHTML = defs.map(([k, label, sub]) => `
         <div class="toggle-row">
@@ -808,13 +637,14 @@
 
     function buildPreview(a) {
       switch (a.type) {
-        case "add_expense": return `₹${a.amount} • ${a.category || "Daily"} • ${a.note || "-"}`;
-        case "add_task": return `${a.text || a.title} • Due: ${a.due || "Today"}`;
-        case "add_goal": return `${a.goal || a.title} • Target: ${a.target || "-"}`;
+        case "add_income": return `+₹${a.amount} • ${a.source || "Earning"} • ${a.note || "-"}`;
+        case "add_expense": return `-₹${a.amount} • ${a.category || "Daily"} • ${a.note || "-"}`;
+        case "add_task": return `${a.text || a.title} • ${a.due || "Alarm soon"}`;
+        case "add_goal": return `${a.goal || a.title} • ${a.target || "-"}`;
         case "save_memory": return `Remember: ${a.fact || a.content}`;
         case "draft_whatsapp": return `Message: ${a.message}`;
-        case "draft_email": return `To: ${a.to || "Select"} | Subject: ${a.subject || "-"}`;
-        case "build_miniapp": return `Interactive app: ${a.title} (Opens in Tools → Mini-Apps)`;
+        case "draft_email": return `To: ${a.to || "Select"} | ${a.subject || "-"}`;
+        case "build_miniapp": return `Interactive Mini-App: ${a.title}`;
         default: return a.title || a.type;
       }
     }
@@ -849,7 +679,7 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    function executeAction(msgId, approve) {
+    async function executeAction(msgId, approve) {
       const msg = state.messages.find(m => m.id === msgId);
       if (!msg || msg.status !== "pending") return;
       const a = msg.action;
@@ -862,16 +692,21 @@
       }
 
       msg.status = "approved";
-      if (a.type === "add_expense") {
+      if (a.type === "add_income") {
+        state.income.unshift({ id: uid(), amount: Number(a.amount) || 0, source: a.source || "Earning", note: a.note || a.title, ts: Date.now() });
+      } else if (a.type === "add_expense") {
         state.expenses.unshift({ id: uid(), amount: Number(a.amount) || 0, category: a.category || "Daily", note: a.note || a.title, ts: Date.now() });
       } else if (a.type === "add_task") {
-        state.tasks.unshift({ id: uid(), text: a.text || a.title, due: a.due || "Today", done: false, ts: Date.now() });
+        const mins = Number(a.minutesFromNow) || 0;
+        const whenMs = mins > 0 ? Date.now() + mins * 60000 : Date.now() + 60000;
+        state.tasks.unshift({ id: uid(), text: a.text || a.title, due: a.due || fmtTime(whenMs), whenMs, done: false, ts: Date.now() });
+        await scheduleAlarm("Muse AI Reminder", a.text || a.title, whenMs);
       } else if (a.type === "add_goal") {
         state.goals.unshift({ id: uid(), goal: a.goal || a.title, target: a.target || "Ongoing", ts: Date.now() });
       } else if (a.type === "save_memory") {
         state.memory.unshift({ id: uid(), fact: a.fact || a.content || a.title, ts: Date.now() });
       } else if (a.type === "build_miniapp") {
-        const appObj = { id: uid(), title: a.title || "Custom Tool", html: a.html || "<h3>App ready</h3>", ts: Date.now() };
+        const appObj = { id: uid(), title: a.title || "Custom Tool", html: a.html || "<h3>Ready</h3>", ts: Date.now() };
         state.miniapps.unshift(appObj);
         openMiniApp(appObj);
       } else if (a.type === "draft_whatsapp") {
@@ -891,51 +726,90 @@
       document.getElementById("miniappOverlay").classList.add("open");
     }
 
+    function renderProfitChart(inc, exp, net) {
+      const max = Math.max(inc, exp, Math.abs(net), 100);
+      const h = v => Math.max(4, Math.round((Math.abs(v) / max) * 76));
+      return `
+        <svg viewBox="0 0 300 115" style="width:100%;height:auto;display:block;">
+          <rect x="28" y="${90 - h(inc)}" width="54" height="${h(inc)}" rx="8" fill="#22c55e"></rect>
+          <text x="55" y="108" fill="#939db4" font-size="11" text-anchor="middle">Income</text>
+          <rect x="123" y="${90 - h(exp)}" width="54" height="${h(exp)}" rx="8" fill="#ef4444"></rect>
+          <text x="150" y="108" fill="#939db4" font-size="11" text-anchor="middle">Expense</text>
+          <rect x="218" y="${90 - h(net)}" width="54" height="${h(net)}" rx="8" fill="${net >= 0 ? "#6366f1" : "#f59e0b"}"></rect>
+          <text x="245" y="108" fill="#939db4" font-size="11" text-anchor="middle">Net</text>
+        </svg>
+      `;
+    }
+
     function renderHub() {
       const c = document.getElementById("hubContent");
-      if (currentSubtab === "miniapps") {
-        if (!state.miniapps.length) {
-          c.innerHTML = `<div class="empty">Abhi koi custom Mini-App nahi hai.<br><br>Chat mein bolo:<br><b>"Ek Daily Profit Calculator mini-app banao"</b></div>`;
-          return;
-        }
-        c.innerHTML = `<div class="list">${state.miniapps.map(a => `
+      if (currentSubtab === "profit") {
+        const { inc, exp, net } = totals();
+        const combined = [
+          ...state.income.map(x => ({ ...x, kind: "income" })),
+          ...state.expenses.map(x => ({ ...x, kind: "expense" }))
+        ].sort((a, b) => b.ts - a.ts);
+
+        c.innerHTML = `
+          <div class="card-box">
+            <div class="row2">
+              <div><div class="stat-label">Income</div><div class="stat-val pos">₹${inc.toLocaleString("en-IN")}</div></div>
+              <div><div class="stat-label">Expense</div><div class="stat-val neg">₹${exp.toLocaleString("en-IN")}</div></div>
+            </div>
+            <div><div class="stat-label">Net Profit</div><div class="stat-val ${net >= 0 ? "pos" : "neg"}">₹${net.toLocaleString("en-IN")}</div></div>
+            ${renderProfitChart(inc, exp, net)}
+          </div>
+          <div class="card-box" style="margin-top:10px;">
+            <div class="sec-title">Quick Add Entry</div>
+            <div class="row2">
+              <div class="field"><input id="qAmt" type="number" placeholder="Amount ₹"></div>
+              <div class="field"><select id="qType"><option value="income">Income (+)</option><option value="expense">Expense (-)</option></select></div>
+            </div>
+            <div class="field"><input id="qNote" placeholder="Note (e.g. Delivery earning / Petrol)"></div>
+            <button class="btn btn-primary" id="qSaveBtn">Add Entry</button>
+          </div>
+          <div class="list" style="margin-top:10px;">
+            ${combined.length ? combined.map(x => `
+              <div class="item">
+                <div class="item-main">
+                  <div class="item-title ${x.kind === "income" ? "pos" : "neg"}">${x.kind === "income" ? "+" : "-"}₹${esc(x.amount)} • ${esc(x.note || x.source || x.category)}</div>
+                  <div class="item-meta">${x.kind.toUpperCase()} • ${fmtTime(x.ts)}</div>
+                </div>
+                <button class="mini-btn" data-del="${x.kind === "income" ? "income" : "expenses"}" data-id="${x.id}">✕</button>
+              </div>
+            `).join("") : `<div class="empty">Abhi koi income/expense entry nahi hai.</div>`}
+          </div>
+        `;
+      } else if (currentSubtab === "tasks") {
+        c.innerHTML = `
+          <div class="card-box" style="margin-bottom:10px;">
+            <div class="sec-title">Add Alarm Reminder</div>
+            <div class="field"><input id="tText" placeholder="Reminder text (e.g. Order pickup)"></div>
+            <div class="field"><input id="tTime" type="datetime-local"></div>
+            <button class="btn btn-primary" id="tAddBtn">⏰ Save & Schedule Alarm</button>
+          </div>
+          ${state.tasks.length ? `<div class="list">${state.tasks.map(t => `
+            <div class="item">
+              <div class="item-main">
+                <div class="item-title ${t.done ? "done" : ""}">${esc(t.text)}</div>
+                <div class="item-meta">⏰ ${esc(t.due)}</div>
+              </div>
+              <button class="mini-btn" data-toggle-task="${t.id}">${t.done ? "Undo" : "Done"}</button>
+              <button class="mini-btn" data-del="tasks" data-id="${t.id}">✕</button>
+            </div>
+          `).join("")}</div>` : `<div class="empty">Koi task reminder nahi hai.</div>`}
+        `;
+      } else if (currentSubtab === "miniapps") {
+        c.innerHTML = state.miniapps.length ? `<div class="list">${state.miniapps.map(a => `
           <div class="item">
             <div class="item-main">
               <div class="item-title">🧩 ${esc(a.title)}</div>
-              <div class="item-meta">Built ${fmtTime(a.ts)}</div>
+              <div class="item-meta">${fmtTime(a.ts)}</div>
             </div>
             <button class="mini-btn" data-open-app="${a.id}">Open</button>
             <button class="mini-btn" data-del="miniapps" data-id="${a.id}">✕</button>
           </div>
-        `).join("")}</div>`;
-      } else if (currentSubtab === "tasks") {
-        c.innerHTML = state.tasks.length ? `<div class="list">${state.tasks.map(t => `
-          <div class="item">
-            <div class="item-main">
-              <div class="item-title ${t.done ? "done" : ""}">${esc(t.text)}</div>
-              <div class="item-meta">${esc(t.due)} • ${fmtTime(t.ts)}</div>
-            </div>
-            <button class="mini-btn" data-toggle-task="${t.id}">${t.done ? "Undo" : "Done"}</button>
-            <button class="mini-btn" data-del="tasks" data-id="${t.id}">✕</button>
-          </div>
-        `).join("")}</div>` : `<div class="empty">Koi task nahi hai.</div>`;
-      } else if (currentSubtab === "expenses") {
-        const total = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-        c.innerHTML = `
-          <div class="stat" style="margin-bottom:10px;">
-            <div class="stat-label">Total Tracked Expenses</div>
-            <div class="stat-val">₹${total.toLocaleString("en-IN")}</div>
-          </div>
-          ${state.expenses.length ? `<div class="list">${state.expenses.map(e => `
-            <div class="item">
-              <div class="item-main">
-                <div class="item-title">₹${esc(e.amount)} • ${esc(e.note)}</div>
-                <div class="item-meta">${esc(e.category)} • ${fmtTime(e.ts)}</div>
-              </div>
-              <button class="mini-btn" data-del="expenses" data-id="${e.id}">✕</button>
-            </div>
-          `).join("")}</div>` : `<div class="empty">Koi expense logged nahi hai.</div>`}
-        `;
+        `).join("")}</div>` : `<div class="empty">Chat mein bolo: <b>"Ek Daily Profit Calculator mini-app banao"</b></div>`;
       } else if (currentSubtab === "goals") {
         c.innerHTML = state.goals.length ? `<div class="list">${state.goals.map(g => `
           <div class="item">
@@ -969,10 +843,7 @@
     }
 
     function speak(text, onDone) {
-      if (!state.settings.tts || !("speechSynthesis" in window)) {
-        if (onDone) onDone();
-        return;
-      }
+      if (!state.settings.tts || !("speechSynthesis" in window)) { if (onDone) onDone(); return; }
       try {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text.replace(/[*_`#]/g, ""));
@@ -980,103 +851,59 @@
         u.onend = () => { if (onDone) onDone(); };
         u.onerror = () => { if (onDone) onDone(); };
         window.speechSynthesis.speak(u);
-      } catch {
-        if (onDone) onDone();
-      }
+      } catch { if (onDone) onDone(); }
     }
 
     function buildSystemPrompt() {
       const conn = state.settings.connectors;
       const enabled = [];
-      if (conn.expenses) enabled.push(`{"type":"add_expense","title":"Add Expense","amount":150,"category":"Petrol","note":"..."}`);
-      if (conn.tasks) enabled.push(`{"type":"add_task","title":"Add Task","text":"...","due":"Tomorrow 8 AM"}`);
+      if (conn.finance) {
+        enabled.push(`{"type":"add_income","title":"Add Income","amount":1200,"source":"Delivery","note":"..."}`);
+        enabled.push(`{"type":"add_expense","title":"Add Expense","amount":150,"category":"Petrol","note":"..."}`);
+      }
+      if (conn.tasks) enabled.push(`{"type":"add_task","title":"Set Alarm","text":"...","due":"In 10 mins","minutesFromNow":10}`);
       if (conn.goals) enabled.push(`{"type":"add_goal","title":"Add Goal","goal":"...","target":"..."}`);
       if (conn.memory) enabled.push(`{"type":"save_memory","title":"Save Memory","fact":"..."}`);
       if (conn.whatsapp) enabled.push(`{"type":"draft_whatsapp","title":"WhatsApp Draft","phone":"","message":"..."}`);
       if (conn.email) enabled.push(`{"type":"draft_email","title":"Email Draft","to":"","subject":"...","body":"..."}`);
-      if (conn.miniapps) enabled.push(`{"type":"build_miniapp","title":"App Title","html":"<!DOCTYPE html>...complete dark-themed mobile HTML+CSS+JS interactive app..."}`);
+      if (conn.miniapps) enabled.push(`{"type":"build_miniapp","title":"App Title","html":"<!DOCTYPE html>...complete dark-themed HTML+CSS+JS app..."}`);
 
-      const mem = conn.memory && state.memory.length
-        ? state.memory.slice(0, 12).map(m => `- ${m.fact}`).join("\n")
-        : "- None";
+      const { inc, exp, net } = totals();
+      const mem = conn.memory && state.memory.length ? state.memory.slice(0, 12).map(m => `- ${m.fact}`).join("\n") : "- None";
 
       return `You are "${state.settings.agentName}", a personal AI agent inspired by Meta's Muse (muse.ai).
 Personality: ${state.settings.persona}
 Memory:
 ${mem}
+Current Finance: Income ₹${inc}, Expense ₹${exp}, Net Profit ₹${net}
 
-Return ONLY valid JSON (no markdown code fences) with this exact shape:
-{"reply":"Helpful response","actions":[]}
+Return ONLY valid JSON (no markdown fences):
+{"reply":"Helpful reply","actions":[]}
 
 Available approval-first actions:
-${enabled.join("\n")}
-
-If the user asks you to build a calculator, tracker, dashboard, or mini-app, include a "build_miniapp" action with complete, working, self-contained dark-mode HTML/CSS/JS inside "html".`;
-    }
-
-    function demoProfitMiniAppHtml() {
-      return `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-      <style>body{margin:0;padding:18px;font-family:sans-serif;background:#0b0e17;color:#f4f6fb}
-      .card{background:#151a2a;padding:16px;border-radius:16px;border:1px solid #262e45}
-      label{display:block;font-size:12px;color:#99a3ba;margin:10px 0 4px}
-      input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #2e3752;background:#0b0e17;color:#fff;font-size:16px}
-      button{width:100%;margin-top:14px;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;font-weight:700;font-size:15px}
-      .out{margin-top:14px;font-size:24px;font-weight:700;color:#22c55e;text-align:center}</style></head>
-      <body><div class="card"><h3>Daily Profit Calculator</h3>
-      <label>Total Earning (₹)</label><input id="e" type="number" placeholder="1200">
-      <label>Petrol (₹)</label><input id="p" type="number" placeholder="150">
-      <label>Khana / Other (₹)</label><input id="k" type="number" placeholder="100">
-      <button onclick="calc()">Calculate Net Profit</button>
-      <div class="out" id="out">₹0</div></div>
-      <script>function calc(){const e=+document.getElementById('e').value||0,p=+document.getElementById('p').value||0,k=+document.getElementById('k').value||0;const n=e-p-k;const el=document.getElementById('out');el.textContent='Net Profit: ₹'+n;el.style.color=n>=0?'#22c55e':'#ef4444';}<\/script></body></html>`;
+${enabled.join("\n")}`;
     }
 
     function offlineFallback(text) {
       const l = text.toLowerCase();
       const num = text.match(/(\d+(?:\.\d+)?)/);
-      if (l.includes("mini-app") || l.includes("calculator") || l.includes("tracker") || l.includes("app bana")) {
-        return {
-          reply: "Maine aapke liye Daily Profit Calculator Mini-App ready kar diya hai! Approve karte hi open hoga.",
-          actions: [{ type: "build_miniapp", title: "Daily Profit Calculator", html: demoProfitMiniAppHtml() }]
-        };
+      if ((l.includes("income") || l.includes("earning") || l.includes("kamai") || l.includes("sale")) && num) {
+        return { reply: `₹${num[1]} income card ready hai. Approve karo.`, actions: [{ type: "add_income", title: "Log Income", amount: Number(num[1]), source: "Daily", note: text }] };
       }
       if ((l.includes("kharch") || l.includes("petrol") || l.includes("expense")) && num) {
-        return {
-          reply: `₹${num[1]} ka expense log karne ke liye Approve dabao.`,
-          actions: [{ type: "add_expense", title: "Log Expense", amount: Number(num[1]), category: "Daily", note: text }]
-        };
+        return { reply: `₹${num[1]} expense card ready hai. Approve karo.`, actions: [{ type: "add_expense", title: "Log Expense", amount: Number(num[1]), category: "Daily", note: text }] };
       }
-      if (l.includes("goal")) {
-        return {
-          reply: "Goal card ready hai. Save karne ke liye Approve karo.",
-          actions: [{ type: "add_goal", title: "Add Goal", goal: text, target: "Monthly" }]
-        };
+      if (l.includes("alarm") || l.includes("reminder") || l.includes("task")) {
+        return { reply: "Reminder alarm card ready hai. Approve karte hi Android alarm schedule ho jayega.", actions: [{ type: "add_task", title: "Set Alarm", text, due: "In 10 mins", minutesFromNow: 10 }] };
       }
-      if (l.includes("whatsapp") || l.includes("draft")) {
-        return {
-          reply: "WhatsApp draft ready hai. Approve karke open karo.",
-          actions: [{ type: "draft_whatsapp", title: "WhatsApp Draft", phone: "", message: text.split(":")[1]?.trim() || text }]
-        };
-      }
-      if (l.includes("task") || l.includes("reminder")) {
-        return {
-          reply: "Task reminder card bana diya hai.",
-          actions: [{ type: "add_task", title: "Add Task", text, due: "Upcoming" }]
-        };
-      }
-      return {
-        reply: "Demo Mode active hai. Connect tab mein apni free Gemini key (gemini-3.5-flash-lite) daal kar full AI + Live Search unlock karo!",
-        actions: []
-      };
+      return { reply: "Demo Mode active hai. Connect tab mein apni Gemini key (gemini-3.5-flash-lite) daal kar full AI unlock karo!", actions: [] };
     }
 
     function parseJson(raw) {
       const c = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/```$/i, "").trim();
       try { return JSON.parse(c); } catch {
         const s = c.indexOf("{"), e = c.lastIndexOf("}");
-        if (s !== -1 && e > s) {
-          try { return JSON.parse(c.slice(s, e + 1)); } catch {}
-        }
+        if (s !== -1 && e > s) { try { return JSON.parse(c.slice(s, e + 1)); } catch {} }
         return { reply: raw, actions: [] };
       }
     }
@@ -1084,35 +911,19 @@ If the user asks you to build a calculator, tracker, dashboard, or mini-app, inc
     async function callAI(userText) {
       const key = state.settings.apiKey.trim();
       if (!key) return offlineFallback(userText);
-
       const sys = buildSystemPrompt();
-      const history = state.messages
-        .filter(m => !m.kind && m.text)
-        .slice(-8)
-        .map(m => ({ role: m.role === "user" ? "user" : "assistant", content: m.text }));
+      const history = state.messages.filter(m => !m.kind && m.text).slice(-8).map(m => ({ role: m.role === "user" ? "user" : "assistant", content: m.text }));
 
       if (state.settings.provider === "gemini") {
         const model = state.settings.model.trim() || "gemini-3.5-flash-lite";
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
         const contents = history.map(h => ({ role: h.role === "assistant" ? "model" : "user", parts: [{ text: h.content }] }));
         contents.push({ role: "user", parts: [{ text: userText }] });
+        const body = { systemInstruction: { parts: [{ text: sys }] }, contents };
+        if (state.settings.webSearch) body.tools = [{ google_search: {} }];
+        else body.generationConfig = { responseMimeType: "application/json" };
 
-        const body = {
-          systemInstruction: { parts: [{ text: sys }] },
-          contents
-        };
-
-        if (state.settings.webSearch) {
-          body.tools = [{ google_search: {} }];
-        } else {
-          body.generationConfig = { responseMimeType: "application/json" };
-        }
-
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body)
-        });
+        const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
         if (!res.ok) throw new Error(`Gemini error ${res.status}`);
         const data = await res.json();
         const text = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("\n") || "{}";
@@ -1146,204 +957,163 @@ If the user asks you to build a calculator, tracker, dashboard, or mini-app, inc
           if (fromVoice) {
             document.getElementById("voiceState").textContent = "Speaking...";
             document.getElementById("voiceSub").textContent = res.reply.slice(0, 140);
-            speak(res.reply, () => {
-              document.getElementById("voiceState").textContent = "Tap Mic to Speak";
-            });
-          } else {
-            speak(res.reply);
-          }
+            speak(res.reply, () => { document.getElementById("voiceState").textContent = "Tap Mic to Speak"; });
+          } else { speak(res.reply); }
         }
         if (Array.isArray(res.actions)) {
-          for (const a of res.actions) {
-            state.messages.push({ id: uid(), kind: "action", status: "pending", action: a });
-          }
+          for (const a of res.actions) state.messages.push({ id: uid(), kind: "action", status: "pending", action: a });
         }
       } catch (err) {
         state.messages = state.messages.filter(m => m.id !== tid);
-        state.messages.push({ id: uid(), role: "agent", text: `Error: ${err.message}. Connect tab mein API key & model name check karo.` });
-        if (fromVoice) document.getElementById("voiceState").textContent = "Error — try again";
+        state.messages.push({ id: uid(), role: "agent", text: `Error: ${err.message}. Connect tab check karo.` });
       }
       saveState(); renderMessages(); renderHome();
     }
 
     function handleSend() {
       const inp = document.getElementById("chatInput");
-      const val = inp.value;
-      inp.value = "";
-      inp.style.height = "auto";
+      const val = inp.value; inp.value = ""; inp.style.height = "auto";
       sendPrompt(val);
     }
 
-    // Event bindings
+    // Bindings
     document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
     document.getElementById("heroChatBtn").addEventListener("click", () => switchTab("chat"));
     document.getElementById("sendBtn").addEventListener("click", handleSend);
-
     const chatInput = document.getElementById("chatInput");
-    chatInput.addEventListener("keydown", e => {
-      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); }
-    });
-    chatInput.addEventListener("input", () => {
-      chatInput.style.height = "auto";
-      chatInput.style.height = Math.min(chatInput.scrollHeight, 110) + "px";
-    });
+    chatInput.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } });
+    chatInput.addEventListener("input", () => { chatInput.style.height = "auto"; chatInput.style.height = Math.min(chatInput.scrollHeight, 110) + "px"; });
 
-    document.querySelectorAll("[data-go-prompt]").forEach(el => {
-      el.addEventListener("click", () => {
-        switchTab("chat");
-        sendPrompt(el.dataset.goPrompt);
-      });
-    });
+    document.querySelectorAll("[data-go-prompt]").forEach(el => el.addEventListener("click", () => { switchTab("chat"); sendPrompt(el.dataset.goPrompt); }));
+    document.querySelectorAll("[data-quick]").forEach(ch => ch.addEventListener("click", () => sendPrompt(ch.dataset.quick)));
+    document.getElementById("clearChatChip").addEventListener("click", () => { if (confirm("Chat clear karein?")) { state.messages = [defaultState.messages[0]]; saveState(); renderMessages(); } });
+    document.getElementById("webSearchChip").addEventListener("click", () => { state.settings.webSearch = !state.settings.webSearch; saveState(); updateChrome(); });
+    document.getElementById("messages").addEventListener("click", e => { const b = e.target.closest("button[data-act]"); if (b) executeAction(b.dataset.id, b.dataset.act === "approve"); });
+    document.querySelectorAll(".subtab").forEach(b => b.addEventListener("click", () => { currentSubtab = b.dataset.subtab; document.querySelectorAll(".subtab").forEach(x => x.classList.toggle("active", x === b)); renderHub(); }));
 
-    document.querySelectorAll("[data-quick]").forEach(ch => {
-      ch.addEventListener("click", () => {
-        if (ch.id === "clearChatChip") {
-          if (confirm("Chat clear karein?")) {
-            state.messages = [defaultState.messages[0]];
-            saveState(); renderMessages();
-          }
-        } else {
-          sendPrompt(ch.dataset.quick);
-        }
-      });
-    });
-
-    document.getElementById("webSearchChip").addEventListener("click", () => {
-      state.settings.webSearch = !state.settings.webSearch;
-      saveState(); updateChrome();
-    });
-
-    document.getElementById("messages").addEventListener("click", e => {
-      const b = e.target.closest("button[data-act]");
-      if (b) executeAction(b.dataset.id, b.dataset.act === "approve");
-    });
-
-    document.querySelectorAll(".subtab").forEach(b => b.addEventListener("click", () => {
-      currentSubtab = b.dataset.subtab;
-      document.querySelectorAll(".subtab").forEach(x => x.classList.toggle("active", x === b));
-      renderHub();
-    }));
-
-    document.getElementById("hubContent").addEventListener("click", e => {
+    document.getElementById("hubContent").addEventListener("click", async e => {
+      if (e.target.id === "qSaveBtn") {
+        const amt = Number(document.getElementById("qAmt").value);
+        const type = document.getElementById("qType").value;
+        const note = document.getElementById("qNote").value.trim() || type;
+        if (!amt) return alert("Amount daalo!");
+        if (type === "income") state.income.unshift({ id: uid(), amount: amt, source: "Manual", note, ts: Date.now() });
+        else state.expenses.unshift({ id: uid(), amount: amt, category: "Manual", note, ts: Date.now() });
+        saveState(); renderHub(); renderHome(); return;
+      }
+      if (e.target.id === "tAddBtn") {
+        const text = document.getElementById("tText").value.trim();
+        const dt = document.getElementById("tTime").value;
+        if (!text) return alert("Reminder text daalo!");
+        const whenMs = dt ? new Date(dt).getTime() : Date.now() + 60000;
+        state.tasks.unshift({ id: uid(), text, due: fmtTime(whenMs), whenMs, done: false, ts: Date.now() });
+        await scheduleAlarm("Muse AI Reminder", text, whenMs);
+        saveState(); renderHub(); renderHome(); return;
+      }
       const openBtn = e.target.closest("[data-open-app]");
-      if (openBtn) {
-        const appObj = state.miniapps.find(x => x.id === openBtn.dataset.openApp);
-        if (appObj) openMiniApp(appObj);
-        return;
-      }
+      if (openBtn) { const appObj = state.miniapps.find(x => x.id === openBtn.dataset.openApp); if (appObj) openMiniApp(appObj); return; }
       const tog = e.target.closest("[data-toggle-task]");
-      if (tog) {
-        const t = state.tasks.find(x => x.id === tog.dataset.toggleTask);
-        if (t) t.done = !t.done;
-        saveState(); renderHub(); renderHome();
-        return;
-      }
+      if (tog) { const t = state.tasks.find(x => x.id === tog.dataset.toggleTask); if (t) t.done = !t.done; saveState(); renderHub(); renderHome(); return; }
       const del = e.target.closest("[data-del]");
-      if (del) {
-        state[del.dataset.del] = state[del.dataset.del].filter(x => x.id !== del.dataset.id);
-        saveState(); renderHub(); renderHome();
-      }
+      if (del) { state[del.dataset.del] = state[del.dataset.del].filter(x => x.id !== del.dataset.id); saveState(); renderHub(); renderHome(); }
     });
 
     document.getElementById("connectorsBox").addEventListener("click", e => {
-      const sw = e.target.closest("[data-conn]");
-      if (!sw) return;
-      const k = sw.dataset.conn;
-      state.settings.connectors[k] = !state.settings.connectors[k];
+      const sw = e.target.closest("[data-conn]"); if (!sw) return;
+      state.settings.connectors[sw.dataset.conn] = !state.settings.connectors[sw.dataset.conn];
       saveState(); renderConnectors();
     });
 
-    document.getElementById("ttsToggle").addEventListener("click", () => {
-      state.settings.tts = !state.settings.tts;
-      saveState(); updateChrome();
+    document.getElementById("ttsToggle").addEventListener("click", () => { state.settings.tts = !state.settings.tts; saveState(); updateChrome(); });
+    document.getElementById("closeMiniappBtn").addEventListener("click", () => { document.getElementById("miniappOverlay").classList.remove("open"); document.getElementById("miniappFrame").srcdoc = ""; });
+
+    document.getElementById("testAlarmBtn").addEventListener("click", async () => {
+      const ok = await scheduleAlarm("Muse AI Alarm Test", "Notifications sahi kaam kar rahe hain!", Date.now() + 5000);
+      alert(ok ? "5 second mein notification aayega!" : "Notification permission Allow karo (Android Settings → Apps → Muse AI → Notifications).");
     });
 
-    document.getElementById("closeMiniappBtn").addEventListener("click", () => {
-      document.getElementById("miniappOverlay").classList.remove("open");
-      document.getElementById("miniappFrame").srcdoc = "";
-    });
-
-    // Voice Mode Overlay
+    // Voice Mode
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    function openVoice() {
-      document.getElementById("voiceOverlay").classList.add("open");
-      document.getElementById("voiceState").textContent = "Tap Mic to Speak";
-    }
+    function openVoice() { document.getElementById("voiceOverlay").classList.add("open"); document.getElementById("voiceState").textContent = "Tap Mic to Speak"; }
     document.getElementById("openVoiceTop").addEventListener("click", openVoice);
     document.getElementById("heroVoiceBtn").addEventListener("click", openVoice);
     document.getElementById("micBtn").addEventListener("click", openVoice);
-    document.getElementById("closeVoiceBtn").addEventListener("click", () => {
-      document.getElementById("voiceOverlay").classList.remove("open");
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    });
-
+    document.getElementById("closeVoiceBtn").addEventListener("click", () => { document.getElementById("voiceOverlay").classList.remove("open"); if ("speechSynthesis" in window) window.speechSynthesis.cancel(); });
     document.getElementById("voiceTalkBtn").addEventListener("click", () => {
-      if (!SpeechRec) {
-        document.getElementById("voiceState").textContent = "Voice not supported in this WebView";
-        return;
-      }
-      const rec = new SpeechRec();
-      rec.lang = "hi-IN";
+      if (!SpeechRec) return (document.getElementById("voiceState").textContent = "Voice not supported in this WebView");
+      const rec = new SpeechRec(); rec.lang = "hi-IN";
       document.getElementById("voiceState").textContent = "Listening...";
-      document.getElementById("voiceSub").textContent = "Bolo apna task ya sawaal...";
-      rec.onresult = e => {
-        const text = e.results?.[0]?.[0]?.transcript || "";
-        if (text) {
-          document.getElementById("voiceState").textContent = "Thinking...";
-          document.getElementById("voiceSub").textContent = `"${text}"`;
-          sendPrompt(text, true);
-        }
-      };
-      rec.onerror = () => { document.getElementById("voiceState").textContent = "Sunai nahi diya—dobara try karo"; };
+      rec.onresult = e => { const t = e.results?.[0]?.[0]?.transcript || ""; if (t) sendPrompt(t, true); };
+      rec.onerror = () => { document.getElementById("voiceState").textContent = "Try again"; };
       rec.start();
     });
 
-    // Settings
+    // Settings + Cloud Sync
     function loadSettingsUI() {
       document.getElementById("setAgentName").value = state.settings.agentName;
-      document.getElementById("setPersona").value = state.settings.persona;
       document.getElementById("setProvider").value = state.settings.provider;
       document.getElementById("setModel").value = state.settings.model;
       document.getElementById("setApiKey").value = state.settings.apiKey;
+      document.getElementById("setSyncUrl").value = state.settings.syncUrl || "";
     }
-
-    document.getElementById("setProvider").addEventListener("change", e => {
-      document.getElementById("setModel").value = e.target.value === "gemini"
-        ? "gemini-3.5-flash-lite"
-        : "google/gemini-2.0-flash-exp:free";
-    });
-
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-      state.settings.agentName = document.getElementById("setAgentName").value.trim() || "Muse";
-      state.settings.persona = document.getElementById("setPersona").value.trim() || defaultState.settings.persona;
+      state.settings.agentName = document.getElementById("setAgentName").value.trim() || "Muse AI";
       state.settings.provider = document.getElementById("setProvider").value;
       state.settings.model = document.getElementById("setModel").value.trim() || "gemini-3.5-flash-lite";
       state.settings.apiKey = document.getElementById("setApiKey").value.trim();
-      saveState(); updateChrome();
-      alert("Saved!");
+      state.settings.syncUrl = document.getElementById("setSyncUrl").value.trim();
+      saveState(); updateChrome(); alert("Settings Saved!");
+    });
+
+    document.getElementById("syncPushBtn").addEventListener("click", async () => {
+      const url = document.getElementById("setSyncUrl").value.trim();
+      if (!url) return alert("Pehle Cloud Sync URL paste karo!");
+      state.settings.syncUrl = url; saveState();
+      try {
+        await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(state) });
+        alert("Cloud backup pushed to Google Sheets!");
+      } catch (e) { alert("Sync failed: " + e.message); }
+    });
+
+    document.getElementById("syncPullBtn").addEventListener("click", async () => {
+      const url = document.getElementById("setSyncUrl").value.trim();
+      if (!url) return alert("Pehle Cloud Sync URL paste karo!");
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data.settings) {
+          state = { ...structuredClone(defaultState), ...data };
+          saveState(); loadSettingsUI(); updateChrome(); renderHome(); renderMessages(); renderHub(); renderConnectors();
+          alert("Cloud data restored!");
+        } else alert("No backup found in Sheet.");
+      } catch (e) { alert("Restore failed: " + e.message); }
     });
 
     document.getElementById("exportBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "muse-ai-backup.json";
-      a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "muse-ai-v3-backup.json"; a.click();
+    });
+
+    document.getElementById("importInput").addEventListener("change", e => {
+      const file = e.target.files?.[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          state = { ...structuredClone(defaultState), ...JSON.parse(r.result) };
+          saveState(); loadSettingsUI(); updateChrome(); renderHome(); renderMessages(); renderHub(); renderConnectors();
+          alert("Backup imported!");
+        } catch { alert("Invalid JSON file"); }
+      };
+      r.readAsText(file);
     });
 
     document.getElementById("resetAllBtn").addEventListener("click", () => {
       if (!confirm("Saara data delete karein?")) return;
-      state = structuredClone(defaultState);
-      saveState(); loadSettingsUI(); updateChrome(); renderHome(); renderMessages(); renderHub(); renderConnectors();
+      state = structuredClone(defaultState); saveState(); loadSettingsUI(); updateChrome(); renderHome(); renderMessages(); renderHub(); renderConnectors();
     });
 
     // Init
-    loadSettingsUI();
-    renderConnectors();
-    updateChrome();
-    renderHome();
-    renderMessages();
-    renderHub();
+    loadSettingsUI(); renderConnectors(); updateChrome(); renderHome(); renderMessages(); renderHub();
   </script>
 </body>
 </html>
